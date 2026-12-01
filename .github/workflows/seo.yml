@@ -1,0 +1,38 @@
+name: Automated SEO Check, Tests & IndexNow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Unit Tests & SEO Checks
+        run: |
+          npm test
+          npm run check:seo
+
+      - name: Wait for Cloudflare Pages Deploy
+        if: github.event_name == 'push'
+        run: sleep 45
+
+      - name: Verify Live Site & Submit IndexNow
+        if: github.event_name != 'pull_request'
+        run: |
+          if curl -fsS https://salary.kencha.pro/sitemap.xml > /dev/null 2>&1; then
+            npm run seo:ping
+          else
+            echo "Custom domain salary.kencha.pro not active yet; skipping IndexNow."
+          fi

@@ -1,0 +1,13 @@
+{
+  "name": "salary-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check:seo": "node scripts/check-seo.mjs",
+    "seo:ping": "node scripts/seo-indexnow.mjs",
+    "deploy": "npm test && npm run check:seo && wrangler pages deploy site --project-name=salary-tools --branch=main && git push",
+    "serve": "python3 -m http.server 8084 --directory site"
+  }
+}
