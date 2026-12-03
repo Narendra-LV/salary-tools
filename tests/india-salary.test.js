@@ -5,6 +5,8 @@ import {
   calculateIndiaIncomeTax,
   calculateProfessionalTax,
   calculateIndiaInHandSalary,
+  calculateHraExemption,
+  calculateGratuity,
 } from "../site/assets/js/math/india-salary.js";
 
 test("FY 2026-27 New Regime gives zero tax up to ₹12,00,000 taxable income and marginal relief near ₹12L", () => {
@@ -76,4 +78,40 @@ test("Surcharge above ₹50L applies with marginal relief under New Regime", () 
   // Extra tax before cess at 51L vs 50L cannot exceed the ₹1,00,000 extra income
   assert.ok(at51L.taxAfterRebate + at51L.surcharge - at50L.taxAfterRebate <= 100000);
   assert.ok(at51L.surchargeMarginalRelief > 0);
+});
+
+test("HRA exemption applies Section 10(13A) minimum of 3 rules for Metro and Non-Metro", () => {
+  // Basic 6L, HRA 2.4L, Rent 3L, Non-Metro (40% = 2.4L, rent-10% = 2.4L, actual = 2.4L) -> 2.4L exempt
+  const blr = calculateHraExemption({
+    basicAnnual: 600000,
+    hraReceivedAnnual: 240000,
+    annualRentPaid: 300000,
+    isMetro: false,
+  });
+  assert.equal(blr.exemptAnnual, 240000);
+  assert.equal(blr.taxableHraAnnual, 0);
+
+  // Basic 10L, HRA 5L, Rent 3.6L, Metro -> rent-10% = 2.6L is limiting rule
+  const mum = calculateHraExemption({
+    basicAnnual: 1000000,
+    hraReceivedAnnual: 500000,
+    annualRentPaid: 360000,
+    isMetro: true,
+  });
+  assert.equal(mum.exemptAnnual, 260000);
+  assert.equal(mum.taxableHraAnnual, 240000);
+});
+
+test("Gratuity computes 15/26 Act formula with 6-month rounding and ₹20L tax-free cap", () => {
+  // Basic 1,00,000/mo, 5 years 7 months -> rounds to 6 years under Act
+  const res = calculateGratuity({
+    monthlyBasicPlusDa: 100000,
+    yearsOfService: 5,
+    monthsExtra: 7,
+    coveredByAct: true,
+  });
+  assert.equal(res.eligible, true);
+  assert.equal(res.effectiveYears, 6);
+  assert.equal(res.gratuityAmount, Math.round((100000 * 15 * 6) / 26));
+  assert.equal(res.taxableGratuity, 0);
 });

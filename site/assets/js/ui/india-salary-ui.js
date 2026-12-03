@@ -13,6 +13,8 @@ const CTC_PRESETS = [
 export function mountIndiaSalary(root) {
   if (!root) return;
   const saved = decodeStateHash() || {};
+  const defaultCtc = Number(root.dataset.defaultCtc) || 1500000;
+  const defaultEpf = root.dataset.defaultEpf || "uncapped12";
 
   root.innerHTML = `
     <div class="inline-controls no-print" style="margin-bottom:0.85rem;">
@@ -25,7 +27,7 @@ export function mountIndiaSalary(root) {
     <div class="form-grid">
       <div class="field">
         <label for="in-ctc">Annual CTC (₹ / year)</label>
-        <input id="in-ctc" type="number" min="0" step="25000" value="1500000" />
+        <input id="in-ctc" type="number" min="0" step="25000" value="${defaultCtc}" />
       </div>
       <div class="field">
         <label for="in-bonus">Annual Bonus in CTC (₹)</label>
@@ -147,6 +149,7 @@ export function mountIndiaSalary(root) {
     other: "#in-other", age: "#in-age", hra: "#in-hra", s80c: "#in-80c",
     s80d: "#in-80d", nps1b: "#in-80ccd1b", sec24: "#in-sec24",
   };
+  els["#in-epf"].value = defaultEpf;
   Object.entries(mapSaved).forEach(([k, sel]) => {
     if (saved[k] !== undefined) els[sel].value = saved[k];
   });

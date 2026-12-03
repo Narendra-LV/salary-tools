@@ -1,0 +1,29 @@
+# Kencha's India Salary
+
+> Free India CTC to In-Hand Salary (FY 2026-27), HRA Section 10(13A), and Gratuity 15/26 calculators with New vs. Old tax regime comparison.
+
+All calculators run 100% client-side with zero signups, zero quote walls, and deterministic verified formulas.
+
+## Key Pages & Calculators
+- [About Kencha's India Salary](https://salary.kencha.pro/about/): About Kencha's India Salary: a fast, browser-local Indian CTC to monthly in-hand calculator covering FY 2026-27 New vs. Old Tax Regime, EPF, and gratuity.
+- [10 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/10-lpa-in-hand-salary/): Exact 10 LPA (₹10,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹75,121/mo under New Regime (₹0 tax), EPF caps, gratuity, and state PT.
+- [12 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/12-lpa-in-hand-salary/): Exact 12 LPA (₹12,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹91,387/mo under New Regime (₹0 tax), EPF caps, gratuity, and state PT.
+- [15 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/15-lpa-in-hand-salary/): Exact 15 LPA (₹15,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹1,08,597/mo under New Regime (₹86,256 tax), EPF caps, gratuity, and state PT.
+- [18 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/18-lpa-in-hand-salary/): Exact 18 LPA (₹18,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹1,28,992/mo under New Regime (₹1,34,308 tax), EPF caps, gratuity, and state PT.
+- [20 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/20-lpa-in-hand-salary/): Exact 20 LPA (₹20,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹1,41,874/mo under New Regime (₹1,74,907 tax), EPF caps, gratuity, and state PT.
+- [25 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/25-lpa-in-hand-salary/): Exact 25 LPA (₹25,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹1,72,656/mo under New Regime (₹2,93,508 tax), EPF caps, gratuity, and state PT.
+- [30 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/30-lpa-in-hand-salary/): Exact 30 LPA (₹30,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹2,00,941/mo under New Regime (₹4,42,057 tax), EPF caps, gratuity, and state PT.
+- [8 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/8-lpa-in-hand-salary/): Exact 8 LPA (₹8,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹58,855/mo under New Regime (₹0 tax), EPF caps, gratuity, and state PT.
+- [India Gratuity Calculator (15/26 Formula)](https://salary.kencha.pro/gratuity-calculator/): Calculate your India gratuity lump sum using the statutory 15/26 Payment of Gratuity Act formula, 6-month service rounding, and ₹20 lakh Section 10(10) tax exemption.
+- [EPFO ₹25,000 Wage Ceiling Hike: Impact on Monthly In-Hand Salary (2026–27)](https://salary.kencha.pro/guides/epfo-25000-wage-ceiling-pf-impact/): Understand how the EPFO statutory wage ceiling hike from ₹15,000 to ₹25,000/month (₹1,800 vs ₹3,000 PF cap) affects your CTC, monthly take-home pay, and retirement corpus.
+- [India Salary, Tax Slabs & EPF Reference Guides](https://salary.kencha.pro/guides/): Practical Indian payroll guides covering FY 2026-27 New vs. Old tax regime slabs, ₹12.75L zero-tax salaried rules, EPFO ₹25k ceiling, gratuity, and state PT.
+- [FY 2026–27 India Salary Slabs: New vs. Old Tax Regime Guide](https://salary.kencha.pro/guides/india-fy-2026-27-in-hand-salary-new-vs-old-regime/): Complete FY 2026-27 (AY 2027-28) India income tax slabs, ₹12.75L zero-tax salaried rule, Section 87A marginal relief, EPFO ₹25k limit, and Old vs. New regime breakeven math.
+- [India HRA Exemption Calculator (FY 2026–27)](https://salary.kencha.pro/hra-calculator/): Calculate your exact tax-free House Rent Allowance (HRA) exemption in India under Section 10(13A) & Rule 2A for Metro (50%) and Non-Metro (40%) cities.
+- [India In-Hand Salary Calculator (FY 2026–27)](https://salary.kencha.pro/): Free India CTC to in-hand salary calculator for FY 2026–27 (AY 2027–28). Compare New vs. Old tax regime, ₹75,000 standard deduction, Sec 87A rebate, EPF, gratuity, and state PT.
+- [Calculation Methodology & Tax Formulas](https://salary.kencha.pro/methodology/): Exact FY 2026-27 (AY 2027-28) Indian income tax slab formulas, Section 87A marginal relief, surcharge caps, EPFO ceilings, gratuity, and state PT rules.
+
+## Sister Tool Suites (Kencha's Lab)
+- [Kencha's Lab Hub](https://kencha.pro/): Directory of all free browser-local calculators
+- [Kencha's India Salary](https://salary.kencha.pro/): FY 2026-27 India CTC to In-Hand Salary, HRA & Gratuity calculators
+- [Kencha's Timecard](https://timecard.kencha.pro/): Weekly/Biweekly Timecard, FLSA Overtime, Decimal Hours & UK/EU Pro-Rata calculators
+- [Kencha's Freight Calculator](https://freight.kencha.pro/): NMFC Freight Class Density Cliff Optimizer, CBM, DIM Weight, Linear Feet & EIA Fuel Surcharge

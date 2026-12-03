@@ -297,3 +297,78 @@ export function calculateIndiaInHandSalary(input = {}) {
     taxSavingsAnnual,
   };
 }
+
+/**
+ * Calculate India HRA Tax Exemption under Section 10(13A) & Rule 2A (Old Tax Regime).
+ */
+export function calculateHraExemption({
+  basicAnnual = 0,
+  daAnnual = 0,
+  hraReceivedAnnual = 0,
+  annualRentPaid = 0,
+  isMetro = true,
+} = {}) {
+  const salaryForHra = Math.max(0, (Number(basicAnnual) || 0) + (Number(daAnnual) || 0));
+  const hraReceived = Math.max(0, Number(hraReceivedAnnual) || 0);
+  const rentPaid = Math.max(0, Number(annualRentPaid) || 0);
+  const pctRate = isMetro ? 0.5 : 0.4;
+
+  const actualHra = Math.round(hraReceived);
+  const pctLimit = Math.round(salaryForHra * pctRate);
+  const rentMinus10Pct = Math.round(Math.max(0, rentPaid - salaryForHra * 0.1));
+
+  const exemptAnnual = Math.max(0, Math.min(actualHra, pctLimit, rentMinus10Pct));
+  const taxableHraAnnual = Math.max(0, actualHra - exemptAnnual);
+
+  let limitingRule = "Actual HRA received";
+  if (exemptAnnual === rentMinus10Pct && rentMinus10Pct <= actualHra && rentMinus10Pct <= pctLimit) {
+    limitingRule = "Rent paid minus 10% of Basic + DA";
+  } else if (exemptAnnual === pctLimit && pctLimit <= actualHra) {
+    limitingRule = isMetro ? "50% of Basic + DA (Metro)" : "40% of Basic + DA (Non-Metro)";
+  }
+
+  return {
+    salaryForHra: Math.round(salaryForHra),
+    actualHra,
+    pctLimit,
+    rentMinus10Pct,
+    exemptAnnual,
+    exemptMonthly: Math.round(exemptAnnual / 12),
+    taxableHraAnnual,
+    taxableHraMonthly: Math.round(taxableHraAnnual / 12),
+    limitingRule,
+  };
+}
+
+/**
+ * Calculate India Gratuity under the Payment of Gratuity Act, 1972 (and non-covered establishments).
+ */
+export function calculateGratuity({
+  monthlyBasicPlusDa = 0,
+  yearsOfService = 5,
+  monthsExtra = 0,
+  coveredByAct = true,
+} = {}) {
+  const wages = Math.max(0, Number(monthlyBasicPlusDa) || 0);
+  const wholeYears = Math.max(0, Math.floor(Number(yearsOfService) || 0));
+  const extraMonths = Math.max(0, Math.min(11, Math.floor(Number(monthsExtra) || 0)));
+
+  // Under the Act, 6+ months in the last year rounds up to the next full year.
+  const effectiveYears = coveredByAct ? wholeYears + (extraMonths >= 6 ? 1 : 0) : wholeYears;
+  const eligible = wholeYears >= 5 || (coveredByAct && wholeYears === 4 && extraMonths >= 8);
+  const multiplier = coveredByAct ? 15 / 26 : 15 / 30;
+  const gratuityAmount = Math.round(wages * multiplier * effectiveYears);
+  const statutoryExemptCap = 2000000;
+  const taxExemptAmount = Math.min(gratuityAmount, statutoryExemptCap);
+  const taxableGratuity = Math.max(0, gratuityAmount - taxExemptAmount);
+
+  return {
+    eligible,
+    effectiveYears,
+    coveredByAct,
+    gratuityAmount,
+    taxExemptAmount,
+    taxableGratuity,
+    statutoryExemptCap,
+  };
+}
