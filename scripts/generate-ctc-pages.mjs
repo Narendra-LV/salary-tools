@@ -109,7 +109,7 @@ for (let i = 0; i < PACKAGES.length; i += 1) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${title} | Kencha's India Salary</title>
+  <title>${title} | India Salary</title>
   <meta name="description" content="${desc.replace(/"/g, "&quot;")}" />
   <link rel="canonical" href="${canonical}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -149,7 +149,7 @@ for (let i = 0; i < PACKAGES.length; i += 1) {
 </head>
 <body>
   <header>
-    <a class="brand" href="/">Kencha's India Salary</a>
+    <a class="brand" href="/">India Salary</a>
     <nav aria-label="Primary">
       <a href="/">In-Hand Calculator</a>
       <a href="/hra-calculator/">HRA Calculator</a>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Safe, zero-spam Community Question Radar for Kencha's India Salary.
+ * Safe, zero-spam Community Question Radar for India Salary.
  * Watches public RSS feeds for India CTC, in-hand salary, tax regime, and EPF questions.
  */
 import fs from "node:fs";

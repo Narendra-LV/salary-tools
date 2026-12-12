@@ -1,11 +1,11 @@
-# Kencha's India Salary
+# India Salary
 
 > Free India CTC to In-Hand Salary (FY 2026-27), HRA Section 10(13A), and Gratuity 15/26 calculators with New vs. Old tax regime comparison.
 
 All calculators run 100% client-side with zero signups, zero quote walls, and deterministic verified formulas.
 
 ## Key Pages & Calculators
-- [About Kencha's India Salary](https://salary.kencha.pro/about/): About Kencha's India Salary: a fast, browser-local Indian CTC to monthly in-hand calculator covering FY 2026-27 New vs. Old Tax Regime, EPF, and gratuity.
+- [About India Salary](https://salary.kencha.pro/about/): About India Salary: a fast, browser-local Indian CTC to monthly in-hand calculator covering FY 2026-27 New vs. Old Tax Regime, EPF, and gratuity.
 - [10 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/10-lpa-in-hand-salary/): Exact 10 LPA (₹10,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹75,121/mo under New Regime (₹0 tax), EPF caps, gratuity, and state PT.
 - [12 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/12-lpa-in-hand-salary/): Exact 12 LPA (₹12,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹91,387/mo under New Regime (₹0 tax), EPF caps, gratuity, and state PT.
 - [15 LPA In-Hand Salary in India (FY 2026–27)](https://salary.kencha.pro/ctc/15-lpa-in-hand-salary/): Exact 15 LPA (₹15,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹1,08,597/mo under New Regime (₹86,256 tax), EPF caps, gratuity, and state PT.
@@ -24,6 +24,6 @@ All calculators run 100% client-side with zero signups, zero quote walls, and de
 
 ## Sister Tool Suites (Kencha's Lab)
 - [Kencha's Lab Hub](https://kencha.pro/): Directory of all free browser-local calculators
-- [Kencha's India Salary](https://salary.kencha.pro/): FY 2026-27 India CTC to In-Hand Salary, HRA & Gratuity calculators
-- [Kencha's Timecard](https://timecard.kencha.pro/): Weekly/Biweekly Timecard, FLSA Overtime, Decimal Hours & UK/EU Pro-Rata calculators
-- [Kencha's Freight Calculator](https://freight.kencha.pro/): NMFC Freight Class Density Cliff Optimizer, CBM, DIM Weight, Linear Feet & EIA Fuel Surcharge
+- [India Salary](https://salary.kencha.pro/): FY 2026-27 India CTC to In-Hand Salary, HRA & Gratuity calculators
+- [Timecard](https://timecard.kencha.pro/): Weekly/Biweekly Timecard, FLSA Overtime, Decimal Hours & UK/EU Pro-Rata calculators
+- [Freight Calculator](https://freight.kencha.pro/): NMFC Freight Class Density Cliff Optimizer, CBM, DIM Weight, Linear Feet & EIA Fuel Surcharge
