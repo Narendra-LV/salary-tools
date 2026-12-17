@@ -26,8 +26,8 @@ export function mountHraCalculator(root) {
       <div class="field">
         <label for="hra-city">City Tier (Income Tax Rule 2A)</label>
         <select id="hra-city">
-          <option value="metro">Metro (Delhi, Mumbai, Kolkata, Chennai — 50%)</option>
-          <option value="nonmetro" selected>Non-Metro (Bengaluru, Hyderabad, Pune, etc. — 40%)</option>
+          <option value="metro">Metro (Delhi, Mumbai, Kolkata, Chennai: 50%)</option>
+          <option value="nonmetro" selected>Non-Metro (Bengaluru, Hyderabad, Pune, etc.: 40%)</option>
         </select>
       </div>
     </div>
@@ -53,6 +53,7 @@ export function mountHraCalculator(root) {
   const elBanner = root.querySelector("#hra-banner");
   const elSummary = root.querySelector("#hra-summary");
   const elTableWrap = root.querySelector("#hra-table-wrap");
+  const elToSalary = root.querySelector("#hra-to-salary");
 
   if (saved.basic !== undefined) elBasic.value = saved.basic;
   if (saved.da !== undefined) elDa.value = saved.da;
@@ -72,6 +73,10 @@ export function mountHraCalculator(root) {
       annualRentPaid: annualRent,
       isMetro,
     });
+
+    if (elToSalary) {
+      elToSalary.href = `/${encodeStateHash({ hra: String(res.exemptAnnual), regime: "old" })}`;
+    }
 
     elBanner.innerHTML = `<strong>Limiting Rule:</strong> ${res.limitingRule} caps your tax-free HRA at <strong>${formatINR(res.exemptAnnual)}/year</strong> (${formatINR(res.exemptMonthly)}/mo) under the Old Tax Regime. <em>Note: HRA exemption is not available under the New Tax Regime.</em>`;
 

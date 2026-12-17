@@ -22,8 +22,8 @@ export function mountGratuityCalculator(root) {
       <div class="field">
         <label for="grat-covered">Employer Coverage Status</label>
         <select id="grat-covered">
-          <option value="yes" selected>Covered under Payment of Gratuity Act (10+ staff — 15/26)</option>
-          <option value="no">Not Covered under Act (&lt;10 staff — 15/30)</option>
+          <option value="yes" selected>Covered under Payment of Gratuity Act (10+ staff: 15/26)</option>
+          <option value="no">Not Covered under Act (&lt;10 staff: 15/30)</option>
         </select>
       </div>
     </div>
@@ -69,7 +69,11 @@ export function mountGratuityCalculator(root) {
     }
 
     renderStatBoxes(elSummary, [
-      { label: "Total Gratuity Payable", value: formatINR(res.gratuityAmount), sub: `${res.effectiveYears} effective year(s)` },
+      {
+        label: res.eligible ? "Total Gratuity Payable" : "Accrued Formula Value (Unvested <5 yrs)",
+        value: formatINR(res.gratuityAmount),
+        sub: res.eligible ? `${res.effectiveYears} effective year(s)` : `${res.effectiveYears} effective year(s) - vests after 5 yrs`,
+      },
       { label: "Tax-Exempt Gratuity (Sec 10(10))", value: formatINR(res.taxExemptAmount), sub: "Capped at ₹20,00,000 lifetime (private)" },
       { label: "Taxable Gratuity", value: formatINR(res.taxableGratuity), sub: res.taxableGratuity > 0 ? "Taxed at slab rate" : "100% tax-free" },
     ]);

@@ -25,11 +25,6 @@ export function trackEvent(eventName, params = {}) {
 
 initAnalytics();
 
-export function fmtMoney(value, currency = "$") {
-  const num = Number(value) || 0;
-  return `${currency}${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
-
 export function loadState(key, fallback) {
   try {
     const raw = window.localStorage.getItem(key);

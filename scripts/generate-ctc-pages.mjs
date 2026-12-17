@@ -96,7 +96,7 @@ for (let i = 0; i < PACKAGES.length; i += 1) {
     : `At ${pkg.label} CTC (with standard ₹3,000/mo EPF cap), you would need roughly ${formatINR(breakeven)} or more in additional Old Regime deductions (HRA + 80C beyond EPF + 80D + Section 24 home loan interest) for the Old Tax Regime to match or beat the New Tax Regime.`;
 
   const canonical = `https://salary.kencha.pro/ctc/${pkg.slug}/`;
-  const title = `${pkg.label} In-Hand Salary in India (FY 2026–27) — Monthly Take-Home Breakdown`;
+  const title = `${pkg.label} In-Hand Salary in India (FY 2026-27) - Monthly Take-Home Breakdown`;
   const desc = `Exact ${pkg.label} (${formatINR(pkg.ctc)}) CTC to monthly in-hand salary in India for FY 2026–27: ${formatINR(cap25.newRegime.monthlyInHand)}/mo under New Regime (${formatINR(cap25.newRegime.totalTax)} tax), EPF caps, gratuity, and state PT.`;
 
   const neighborLinks = [
@@ -112,6 +112,16 @@ for (let i = 0; i < PACKAGES.length; i += 1) {
   <title>${title} | India Salary</title>
   <meta name="description" content="${desc.replace(/"/g, "&quot;")}" />
   <link rel="canonical" href="${canonical}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="India Salary | Kencha&#x27;s Lab" />
+  <meta property="og:title" content="${title} | India Salary" />
+  <meta property="og:description" content="${desc.replace(/"/g, "&quot;")}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="https://salary.kencha.pro/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${title} | India Salary" />
+  <meta name="twitter:description" content="${desc.replace(/"/g, "&quot;")}" />
+  <meta name="twitter:image" content="https://salary.kencha.pro/og-card.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <script type="application/ld+json">
@@ -160,7 +170,7 @@ for (let i = 0; i < PACKAGES.length; i += 1) {
   </header>
   <main>
     <section class="card">
-      <h1>${pkg.label} In-Hand Salary in India (FY 2026–27)</h1>
+      <h1>${pkg.label} In-Hand Salary in India (FY 2026-27)</h1>
       <p class="subtitle">For an annual CTC of <strong>${formatINR(pkg.ctc)}</strong> (50% Basic, statutory ₹3,000/mo EPF cap, 4.81% Gratuity inside CTC), your estimated monthly take-home pay under the <strong>New Tax Regime</strong> is <strong>${formatINR(cap25.newRegime.monthlyInHand)}/month</strong> (Annual Tax: <strong>${formatINR(cap25.newRegime.totalTax)}</strong>).</p>
 
       <div class="summary-grid">
@@ -216,7 +226,7 @@ for (let i = 0; i < PACKAGES.length; i += 1) {
       </div>
     </section>
   </main>
-  <footer><a href="/">In-Hand Calculator</a> · <a href="/hra-calculator/">HRA Calculator</a> · <a href="/gratuity-calculator/">Gratuity</a> · <a href="/guides/">Guides</a> · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <span>© Kencha's Lab</span></footer>
+  <footer><a href="/">In-Hand Calculator</a> · <a href="/hra-calculator/">HRA Calculator</a> · <a href="/gratuity-calculator/">Gratuity</a> · <a href="/guides/">Guides</a> · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <span>© Kencha's Lab</span><!-- SUITE:START --><div style="margin-top:0.55rem;font-size:0.85em;opacity:0.88;">More from <a href="https://kencha.pro/">Kencha's Lab</a>: <a href="https://salary.kencha.pro/">India Salary &amp; Tax</a> · <a href="https://timecard.kencha.pro/">Timecard &amp; Overtime</a> · <a href="https://freight.kencha.pro/">Freight &amp; CBM</a></div><!-- SUITE:END --></footer>
   <script type="module" src="/assets/js/ui/india-salary-ui.js"></script>
 </body>
 </html>

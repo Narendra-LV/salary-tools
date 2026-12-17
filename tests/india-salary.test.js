@@ -114,4 +114,68 @@ test("Gratuity computes 15/26 Act formula with 6-month rounding and ₹20L tax-f
   assert.equal(res.effectiveYears, 6);
   assert.equal(res.gratuityAmount, Math.round((100000 * 15 * 6) / 26));
   assert.equal(res.taxableGratuity, 0);
+
+  // Sec 4(2): "exceeding 6 months" rounds up -> 5y 6m stays 5 effective years
+  const exactSixMonths = calculateGratuity({
+    monthlyBasicPlusDa: 100000,
+    yearsOfService: 5,
+    monthsExtra: 6,
+    coveredByAct: true,
+  });
+  assert.equal(exactSixMonths.effectiveYears, 5);
+  assert.equal(exactSixMonths.eligible, true);
+
+  // Unvested <5y not covered remains ineligible
+  const unvested = calculateGratuity({
+    monthlyBasicPlusDa: 50000,
+    yearsOfService: 4,
+    monthsExtra: 8,
+    coveredByAct: false,
+  });
+  assert.equal(unvested.eligible, false);
+  assert.equal(unvested.effectiveYears, 4);
+});
+
+test("Karnataka repealed PT slab, Old Regime age slabs, 80D cap, basicPercent=0, and Sec 17(2)(vii)", () => {
+  // Karnataka repealed ₹15k-25k ₹150/mo slab; applies ₹2,500 only at ₹25,000+
+  assert.equal(calculateProfessionalTax(20000, "karnataka"), 0);
+  assert.equal(calculateProfessionalTax(24999, "karnataka"), 0);
+  assert.equal(calculateProfessionalTax(25000, "karnataka"), 2500);
+  assert.equal(calculateProfessionalTax(10000, "maharashtra"), 2100);
+  assert.equal(calculateProfessionalTax(75000 / 6, "tamilnadu"), 1025 * 2);
+
+  // Age-specific Old Regime exemption limits
+  assert.equal(calculateIndiaIncomeTax({ taxableIncome: 300000, regime: "old", ageGroup: "senior" }).basicTax, 0);
+  assert.equal(calculateIndiaIncomeTax({ taxableIncome: 500000, regime: "old", ageGroup: "superSenior" }).basicTax, 0);
+
+  // basicPercent=0 stays 0; sec80D capped at 100000; bonus does not trigger fixed monthly PT
+  const res = calculateIndiaInHandSalary({
+    annualCtc: 390000,
+    bonusAnnual: 120000, // fixed gross = 270,000 -> 22,500/mo < 25k KA PT threshold
+    basicPercent: 0,
+    epfMode: "uncapped12",
+    includeGratuityInCtc: true,
+    statePt: "karnataka",
+    sec80DAnnual: 250000,
+  });
+  assert.equal(res.basicAnnual, 0);
+  assert.equal(res.professionalTaxAnnual, 0);
+  assert.equal(res.oldDeductionsSummary.sec80DUsed, 100000);
+
+  // Employer EPF + NPS above ₹7.5L triggers Sec 17(2)(vii) taxable perquisite
+  const highNps = calculateIndiaInHandSalary({
+    annualCtc: 5000000,
+    basicPercent: 50,
+    epfMode: "uncapped12", // Basic = 25L -> Emp EPF = 3L
+    employerNpsAnnual: 600000, // Total 9L > 7.5L -> 1.5L Sec 17 perquisite
+  });
+  assert.equal(highNps.sec17RetirementPerquisite, 150000);
+
+  // Breakdown sum invariant: taxAfterRebate + surcharge + cess === totalTax
+  for (const inc of [1250000, 1575123, 5123456, 10500000, 21000000]) {
+    for (const r of ["new", "old"]) {
+      const t = calculateIndiaIncomeTax({ taxableIncome: inc, regime: r });
+      assert.equal(t.taxAfterRebate + t.surcharge + t.cess, t.totalTax);
+    }
+  }
 });

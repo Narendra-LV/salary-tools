@@ -35,7 +35,7 @@ export function mountIndiaSalary(root) {
       </div>
       <div class="field">
         <label for="in-basic">Basic Pay (% of Fixed CTC)</label>
-        <input id="in-basic" type="number" min="10" max="80" step="5" value="50" />
+        <input id="in-basic" type="number" min="0" max="100" step="1" value="50" />
       </div>
       <div class="field">
         <label for="in-epf">EPF Contribution Rule</label>
@@ -50,7 +50,7 @@ export function mountIndiaSalary(root) {
         <label for="in-pt">State Professional Tax</label>
         <select id="in-pt">
           <option value="karnataka">Karnataka (₹2,500/yr)</option>
-          <option value="maharashtra">Maharashtra (₹2,500/yr)</option>
+          <option value="maharashtra">Maharashtra (₹2,500/yr; Female &lt;=₹25k ₹0)</option>
           <option value="telangana">Telangana (₹2,400/yr)</option>
           <option value="tamilnadu">Tamil Nadu (₹2,500/yr)</option>
           <option value="none">No PT (Delhi / UP / etc.)</option>
@@ -104,8 +104,8 @@ export function mountIndiaSalary(root) {
           <input id="in-80c" type="number" min="0" max="150000" step="10000" value="0" />
         </div>
         <div class="field">
-          <label for="in-80d">Sec 80D Health Insurance (₹/yr)</label>
-          <input id="in-80d" type="number" min="0" step="5000" value="0" />
+          <label for="in-80d">Sec 80D Health Insurance (₹/yr, max ₹1L)</label>
+          <input id="in-80d" type="number" min="0" max="100000" step="5000" value="0" />
         </div>
         <div class="field">
           <label for="in-80ccd1b">Sec 80CCD(1B) Self NPS (₹/yr, max ₹50k)</label>
@@ -187,7 +187,7 @@ export function mountIndiaSalary(root) {
         elBanner.innerHTML = `<strong>Zero Income Tax:</strong> Both regimes result in <code>₹0</code> tax (${active.rebate87A > 0 ? "full Section 87A rebate applies" : "below taxable limit"}).`;
       } else if (active.totalTax === 0) {
         const otherLabel = selectedRegime === "old" ? "New Regime" : "Old Regime";
-        elBanner.innerHTML = `<strong>Zero Income Tax under ${activeLabel}:</strong> <code>₹0</code> tax — saves <strong>${formatINR(res.taxSavingsAnnual)}/year</strong> (${formatINR(res.taxSavingsAnnual / 12)}/mo more in-hand) compared to ${otherLabel}.`;
+        elBanner.innerHTML = `<strong>Zero Income Tax under ${activeLabel}:</strong> <code>₹0</code> tax, saving <strong>${formatINR(res.taxSavingsAnnual)}/year</strong> (${formatINR(res.taxSavingsAnnual / 12)}/mo more in-hand) compared to ${otherLabel}.`;
       } else {
         elBanner.innerHTML = `<strong>${recLabel} saves ${formatINR(res.taxSavingsAnnual)}/year</strong> (${formatINR(res.taxSavingsAnnual / 12)}/mo more in-hand) compared to ${res.recommendedRegime === "new" ? "Old Regime" : "New Regime"}.`;
       }
