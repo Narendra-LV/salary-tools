@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>India In-Hand Salary Calculator (FY 2026-27) | India Salary</title>
   <meta name="description" content="Free India CTC to in-hand salary calculator for FY 2026–27 (AY 2027–28). Compare New vs. Old tax regime, ₹75,000 standard deduction, Sec 87A rebate, EPF, gratuity, and state PT." />
   <link rel="canonical" href="https://salary.kencha.pro/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,20 +76,40 @@
   <!-- SEO:END -->
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">India Salary</a>
-    <nav aria-label="Primary">
-      <a href="/" aria-current="page">In-Hand Calculator</a>
-      <a href="/hra-calculator/">HRA Calculator</a>
-      <a href="/gratuity-calculator/">Gratuity</a>
-      <a href="/guides/">Guides</a>
-      <a href="/methodology/">Methodology</a>
-    </nav>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar-sticky">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img class="brand-avatar" src="/assets/img/kencha-avatar.jpg" alt="Kencha" />
+        <span>India Salary</span>
+      </a>
+      <nav class="hdr-nav" aria-label="Primary">
+        <a href="/" aria-current="page">In-Hand Calculator</a><a href="/hra-calculator/">HRA</a><a href="/gratuity-calculator/">Gratuity</a><a href="/guides/">Guides</a><a href="/methodology/">Methodology</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="chip green privacy-hdr-chip"><span class="chip-dot" aria-hidden="true"></span>100% Local</span>
+        <a class="btn secondary hub-link" style="min-height:36px;padding:0 11px;font-size:0.8rem;" href="https://kencha.pro/">Kencha's Lab ↗</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark/light theme" aria-pressed="false">◐</button>
+        <button class="icon-btn mobile-menu-btn" type="button" data-sidebar-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+      </div>
+    </div>
   </header>
-  <main>
-    <section class="card">
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <div class="mobile-drawer-head">
+      <strong>India Salary</strong>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu">✕</button>
+    </div>
+    <div class="mobile-drawer-links">
+      <a class="mobile-drawer-link" href="/"><span>In-Hand Calculator</span><span>→</span></a><a class="mobile-drawer-link" href="/hra-calculator/"><span>HRA</span><span>→</span></a><a class="mobile-drawer-link" href="/gratuity-calculator/"><span>Gratuity</span><span>→</span></a><a class="mobile-drawer-link" href="/guides/"><span>Guides</span><span>→</span></a><a class="mobile-drawer-link" href="/methodology/"><span>Methodology</span><span>→</span></a><a class="mobile-drawer-link" href="https://kencha.pro/"><span>Kencha's Lab (All Tools)</span><span>↗</span></a><a class="mobile-drawer-link" href="/about/"><span>About</span><span>→</span></a>
+    </div>
+  </nav>
+  <main id="main-content" tabindex="-1">
+    <section class="workspace-head">
       <h1>India In-Hand Salary Calculator (FY 2026–27)</h1>
       <p class="subtitle">Convert Annual CTC into exact monthly take-home pay with side-by-side <strong>New vs. Old Tax Regime</strong> math, Section 87A rebate + marginal relief, EPF caps (<code>12%</code>, <code>₹3,000</code>, or <code>₹1,800</code>), Gratuity (<code>4.81%</code>), and state Professional Tax.</p>
+    </section>
+    <section class="workspace-stage">
       <div id="india-salary-app" data-tool="india-salary" data-default-epf="cap25k"></div>
     </section>
 
@@ -146,5 +168,6 @@
   </main>
   <footer><a href="/about/">About</a> · <a href="/guides/">Guides</a> · <a href="/methodology/">Methodology</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="https://kencha.pro/">Kencha's Lab</a> · <span>© Kencha's Lab</span><!-- SUITE:START --><div style="margin-top:0.55rem;font-size:0.85em;opacity:0.88;">More from <a href="https://kencha.pro/">Kencha's Lab</a>: <a href="https://salary.kencha.pro/">India Salary &amp; Tax</a> · <a href="https://timecard.kencha.pro/">Timecard &amp; Overtime</a> · <a href="https://freight.kencha.pro/">Freight &amp; CBM</a></div><!-- SUITE:END --></footer>
   <script type="module" src="/assets/js/ui/india-salary-ui.js?v=20261217"></script>
+  <script type="module" src="/assets/js/ui/shell.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>8 LPA In-Hand Salary in India (FY 2026-27) - Monthly Take-Home Breakdown | India Salary</title>
   <meta name="description" content="Exact 8 LPA (₹8,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹58,855/mo under New Regime (₹0 tax), EPF caps, gratuity, and state PT." />
   <link rel="canonical" href="https://salary.kencha.pro/ctc/8-lpa-in-hand-salary/" />
@@ -17,7 +18,8 @@
   <meta name="twitter:description" content="Exact 8 LPA (₹8,00,000) CTC to monthly in-hand salary in India for FY 2026–27: ₹58,855/mo under New Regime (₹0 tax), EPF caps, gratuity, and state PT." />
   <meta name="twitter:image" content="https://salary.kencha.pro/og-card.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,30 +54,53 @@
   </script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">India Salary</a>
-    <nav aria-label="Primary">
-      <a href="/">In-Hand Calculator</a>
-      <a href="/hra-calculator/">HRA Calculator</a>
-      <a href="/gratuity-calculator/">Gratuity</a>
-      <a href="/guides/">Guides</a>
-      <a href="/methodology/">Methodology</a>
-    </nav>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar-sticky">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img class="brand-avatar" src="/assets/img/kencha-avatar.jpg" alt="Kencha" />
+        <span>India Salary</span>
+      </a>
+      <nav class="hdr-nav" aria-label="Primary">
+        <a href="/">In-Hand Calculator</a><a href="/hra-calculator/">HRA</a><a href="/gratuity-calculator/">Gratuity</a><a href="/guides/">Guides</a><a href="/methodology/">Methodology</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="chip green privacy-hdr-chip"><span class="chip-dot" aria-hidden="true"></span>100% Local</span>
+        <a class="btn secondary hub-link" style="min-height:36px;padding:0 11px;font-size:0.8rem;" href="https://kencha.pro/">Kencha's Lab ↗</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark/light theme" aria-pressed="false">◐</button>
+        <button class="icon-btn mobile-menu-btn" type="button" data-sidebar-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+      </div>
+    </div>
   </header>
-  <main>
-    <section class="card">
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <div class="mobile-drawer-head">
+      <strong>India Salary</strong>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu">✕</button>
+    </div>
+    <div class="mobile-drawer-links">
+      <a class="mobile-drawer-link" href="/"><span>In-Hand Calculator</span><span>→</span></a><a class="mobile-drawer-link" href="/hra-calculator/"><span>HRA</span><span>→</span></a><a class="mobile-drawer-link" href="/gratuity-calculator/"><span>Gratuity</span><span>→</span></a><a class="mobile-drawer-link" href="/guides/"><span>Guides</span><span>→</span></a><a class="mobile-drawer-link" href="/methodology/"><span>Methodology</span><span>→</span></a><a class="mobile-drawer-link" href="https://kencha.pro/"><span>Kencha's Lab (All Tools)</span><span>↗</span></a><a class="mobile-drawer-link" href="/about/"><span>About</span><span>→</span></a>
+    </div>
+  </nav>
+  <main id="main-content" tabindex="-1">
+    <div class="breadcrumb"><a href="/">Salary</a> / 8 LPA In-Hand Salary</div>
+    <section class="workspace-head">
       <h1>8 LPA In-Hand Salary in India (FY 2026-27)</h1>
       <p class="subtitle">For an annual CTC of <strong>₹8,00,000</strong> (50% Basic, statutory ₹3,000/mo EPF cap, 4.81% Gratuity inside CTC), your estimated monthly take-home pay under the <strong>New Tax Regime</strong> is <strong>₹58,855/month</strong> (Annual Tax: <strong>₹0</strong>).</p>
+    </section>
+    <section class="workspace-stage">
+      <div id="india-salary-app" data-tool="india-salary" data-default-ctc="800000" data-default-epf="cap25k"></div>
+    </section>
 
-      <div class="summary-grid">
+    <section class="card" style="margin-top:24px;">
+      <h2>8 LPA Take-Home Summary by EPF Policy &amp; Regime</h2>
+      <div class="summary-grid" style="margin-bottom:18px;">
         <div class="stat-box"><div class="stat-label">New Regime Monthly In-Hand</div><div class="stat-value">₹58,855</div><div class="stat-sub">₹7,06,260/yr (₹3k PF cap)</div></div>
         <div class="stat-box"><div class="stat-label">Annual Income Tax (New)</div><div class="stat-value">₹0</div><div class="stat-sub">₹0/mo · 0% eff.</div></div>
         <div class="stat-box"><div class="stat-label">Monthly In-Hand (12% Uncapped PF)</div><div class="stat-value">₹56,855</div><div class="stat-sub">Saves ₹96,000/yr total EPF</div></div>
         <div class="stat-box"><div class="stat-label">Old Regime (No Extra Ded.)</div><div class="stat-value">₹55,063</div><div class="stat-sub">Annual Tax: ₹45,502</div></div>
       </div>
-    </section>
 
-    <section class="card">
       <h2>8 LPA Salary Breakdown by EPF Policy (New Tax Regime)</h2>
       <p>Your exact monthly take-home depends heavily on whether your employer caps EPF at the ₹25,000 statutory ceiling (₹3,000/mo), the legacy ₹15,000 ceiling (₹1,800/mo), or deducts 12% of full Basic:</p>
       <div class="table-wrap">
@@ -93,7 +118,7 @@
 
       <h2>New vs. Old Tax Regime Recommendation at 8 LPA</h2>
       <p>At 8 LPA CTC, income tax under the FY 2026–27 New Tax Regime is already ₹0 thanks to the ₹75,000 standard deduction and full Section 87A rebate up to ₹12,00,000 taxable income. The Old Regime cannot beat ₹0 tax.</p>
-      <p>Have rent receipts or a home loan? Estimate your exact HRA exemption in our <a href="/hra-calculator/">HRA Exemption Calculator</a> and test it live below.</p>
+      <p>Have rent receipts or a home loan? Estimate your exact HRA exemption in our <a href="/hra-calculator/">HRA Exemption Calculator</a>.</p>
     </section>
 
     <section class="card">
@@ -112,12 +137,6 @@
           </tbody>
         </table>
       </div>
-    </section>
-
-    <section class="card">
-      <h2>Customize Your Exact 8 LPA Offer Letter</h2>
-      <p class="subtitle">Adjust variable bonus, Basic %, EPF mode, NPS, or Old Regime deductions (HRA / 80C / 80D / home loan) below:</p>
-      <div id="india-salary-app" data-tool="india-salary" data-default-ctc="800000" data-default-epf="cap25k"></div>
       <div class="btn-row" style="margin-top:1rem;">
         <a class="btn secondary" href="/ctc/10-lpa-in-hand-salary/">10 LPA In-Hand →</a>
         <a class="btn" href="/">Full Salary Calculator →</a>
@@ -126,5 +145,6 @@
   </main>
   <footer><a href="/">In-Hand Calculator</a> · <a href="/hra-calculator/">HRA Calculator</a> · <a href="/gratuity-calculator/">Gratuity</a> · <a href="/guides/">Guides</a> · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <span>© Kencha's Lab</span><!-- SUITE:START --><div style="margin-top:0.55rem;font-size:0.85em;opacity:0.88;">More from <a href="https://kencha.pro/">Kencha's Lab</a>: <a href="https://salary.kencha.pro/">India Salary &amp; Tax</a> · <a href="https://timecard.kencha.pro/">Timecard &amp; Overtime</a> · <a href="https://freight.kencha.pro/">Freight &amp; CBM</a></div><!-- SUITE:END --></footer>
   <script type="module" src="/assets/js/ui/india-salary-ui.js?v=20261217"></script>
+  <script type="module" src="/assets/js/ui/shell.js"></script>
 </body>
 </html>

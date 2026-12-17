@@ -1,5 +1,6 @@
 /**
- * Deterministic India In-Hand Salary & Income Tax calculator (FY 2026-27 / AY 2027-28).
+ * Deterministic India In-Hand Salary & Income Tax calculator (Tax Year / FY 2026-27; Income-tax Act, 2025).
+ * Scope: Resident and non-resident ordinary salaried income (excludes capital gains / special-rate income).
  * Pure functions only (no DOM dependencies) so unit tests run directly under Node.
  */
 
@@ -94,14 +95,19 @@ function computeSurchargeWithRelief(income, baseTax, slabs, tiers) {
   return { surcharge: rawSurcharge, surchargeMarginalRelief: 0 };
 }
 
-/** Compute FY 2026-27 income tax, Section 87A rebate + marginal relief, surcharge, and 4% cess. */
+/** Compute FY 2026-27 / Tax Year 2026-27 income tax, Section 87A rebate (Resident only) + marginal relief, surcharge, and 4% cess. */
 export function calculateIndiaIncomeTax({
   taxableIncome = 0,
   regime = "new",
   ageGroup = "below60",
+  residentStatus = "resident",
+  applySec288Rounding = false,
 } = {}) {
-  const income = Math.max(0, Math.round(Number(taxableIncome) || 0));
+  const rawIncome = Math.max(0, Math.round(Number(taxableIncome) || 0));
+  const incomeRounded10 = Math.round(rawIncome / 10) * 10;
+  const income = applySec288Rounding ? incomeRounded10 : rawIncome;
   const isNew = regime !== "old";
+  const isResident = residentStatus !== "nonresident";
   const slabs = isNew ? NEW_REGIME_SLABS : (OLD_REGIME_SLABS[ageGroup] || OLD_REGIME_SLABS.below60);
   const surchargeTiers = isNew ? NEW_SURCHARGE_TIERS : OLD_SURCHARGE_TIERS;
 
@@ -110,20 +116,23 @@ export function calculateIndiaIncomeTax({
   let marginalRelief87A = 0;
   let taxAfterRebate = basicTax;
 
-  if (isNew) {
-    if (income <= 1200000) {
-      rebate87A = Math.min(60000, basicTax);
-      taxAfterRebate = Math.max(0, basicTax - rebate87A);
-    } else {
-      const excessOver12L = income - 1200000;
-      if (basicTax > excessOver12L) {
-        marginalRelief87A = basicTax - excessOver12L;
-        taxAfterRebate = excessOver12L;
+  // Sec 87A rebate & marginal relief apply strictly to Resident individuals (not Non-Residents).
+  if (isResident) {
+    if (isNew) {
+      if (income <= 1200000) {
+        rebate87A = Math.min(60000, basicTax);
+        taxAfterRebate = Math.max(0, basicTax - rebate87A);
+      } else {
+        const excessOver12L = income - 1200000;
+        if (basicTax > excessOver12L) {
+          marginalRelief87A = basicTax - excessOver12L;
+          taxAfterRebate = excessOver12L;
+        }
       }
+    } else if (income <= 500000) {
+      rebate87A = Math.min(12500, basicTax);
+      taxAfterRebate = Math.max(0, basicTax - rebate87A);
     }
-  } else if (income <= 500000) {
-    rebate87A = Math.min(12500, basicTax);
-    taxAfterRebate = Math.max(0, basicTax - rebate87A);
   }
 
   const { surcharge, surchargeMarginalRelief } = computeSurchargeWithRelief(
@@ -135,13 +144,17 @@ export function calculateIndiaIncomeTax({
   const cess = (taxAfterRebate + surcharge) * 0.04;
   const taxAfterRebateRounded = Math.round(taxAfterRebate);
   const surchargeRounded = Math.round(surcharge);
-  const totalTax = Math.round(taxAfterRebate + surcharge + cess);
-  // Adjust rounded cess by <= ₹1 when needed so displayed components sum identically to totalTax.
-  const cessRounded = Math.max(0, totalTax - taxAfterRebateRounded - surchargeRounded);
+  const exactTotalTax = Math.round(taxAfterRebate + surcharge + cess);
+  const taxPayableNearest10 = Math.round(exactTotalTax / 10) * 10;
+  const totalTax = applySec288Rounding ? taxPayableNearest10 : exactTotalTax;
+  // Adjust rounded cess by <= ₹1 when needed so displayed components sum identically to exact totalTax.
+  const cessRounded = Math.max(0, exactTotalTax - taxAfterRebateRounded - surchargeRounded);
 
   return {
     regime: isNew ? "new" : "old",
+    residentStatus: isResident ? "resident" : "nonresident",
     taxableIncome: income,
+    taxableIncomeRounded10: incomeRounded10,
     basicTax: Math.round(basicTax),
     rebate87A: Math.round(rebate87A),
     marginalRelief87A: Math.round(marginalRelief87A),
@@ -150,53 +163,67 @@ export function calculateIndiaIncomeTax({
     surchargeMarginalRelief: Math.round(surchargeMarginalRelief),
     cess: cessRounded,
     totalTax,
+    exactTotalTax,
+    taxPayableNearest10,
     effectiveTaxRate: income > 0 ? Number(((totalTax / income) * 100).toFixed(2)) : 0,
   };
 }
 
-/** Calculate annual and monthly Professional Tax from monthly gross salary by state. */
+/** Calculate annual Professional Tax from monthly fixed gross salary by state / municipality. */
 export function calculateProfessionalTax(monthlyGross, state = "karnataka", gender = "male") {
   const gross = Math.max(0, Number(monthlyGross) || 0);
   if (state === "none") return 0;
   if (state === "telangana") {
     if (gross <= 15000) return 0;
     if (gross <= 20000) return 150 * 12;
-    return 200 * 12; // 2,400/yr
+    return 200 * 12; // ₹2,400/yr
   }
   if (state === "tamilnadu") {
+    // Greater Chennai Corporation (GCC) revised half-yearly PT schedule effective 2nd half of FY 2024-25 onward.
     const halfYearlyGross = gross * 6;
     if (halfYearlyGross <= 21000) return 0;
-    if (halfYearlyGross <= 30000) return 135 * 2;
-    if (halfYearlyGross <= 45000) return 315 * 2;
-    if (halfYearlyGross <= 60000) return 690 * 2;
-    if (halfYearlyGross <= 75000) return 1025 * 2;
-    return 1250 * 2; // 2,500/yr
+    if (halfYearlyGross <= 30000) return 180 * 2; // ₹360/yr
+    if (halfYearlyGross <= 45000) return 425 * 2; // ₹850/yr
+    if (halfYearlyGross <= 60000) return 930 * 2; // ₹1,860/yr
+    if (halfYearlyGross <= 75000) return 1025 * 2; // ₹2,050/yr
+    return 1250 * 2; // ₹2,500/yr
   }
   if (state === "maharashtra") {
     // Maharashtra State Tax on Professions Act: Women earning <= ₹25,000/month are exempt (₹0 PT).
     if (gender === "female" && gross <= 25000) return 0;
     if (gross <= 7500) return 0;
     if (gross <= 10000) return 175 * 12;
-    return 2500; // 200 x 11 + 300 in Feb
+    return 2500; // ₹200 x 11 months + ₹300 in February
   }
-  // Karnataka default (2023 amendment repealed ₹15k-25k slab; ₹200 x 11 + ₹300 in Feb applies from ₹25,000+)
+  // Karnataka default (2023 amendment: ₹0 <= ₹24,999; ₹200 x 11 months + ₹300 in Feb >= ₹25,000)
   if (gross < 25000) return 0;
   return 2500;
 }
 
-function computeEpfAnnual(basicAnnual, epfMode) {
-  if (epfMode === "none") return 0;
-  if (epfMode === "cap15k") return Math.round(Math.min(basicAnnual * 0.12, 1800 * 12));
-  if (epfMode === "cap25k") return Math.round(Math.min(basicAnnual * 0.12, 3000 * 12));
-  return Math.round(basicAnnual * 0.12);
+function computeEpfBreakdown(basicAnnual, epfMode) {
+  if (epfMode === "none") return { employeeEpf: 0, employerEpf: 0, employerEps: 0, employerEpfNet: 0 };
+  const wageCapMonthly = epfMode === "cap15k" ? 15000 : epfMode === "cap25k" ? 25000 : Infinity;
+  const contributoryBasicAnnual = Math.min(basicAnnual, wageCapMonthly * 12);
+  const employeeEpf = Math.round(contributoryBasicAnnual * 0.12);
+  const employerEpf = employeeEpf;
+  // Statutory EPS allocation is 8.33% up to wage ceiling; remaining goes to EPF A/c 1.
+  const epsWageAnnual = Math.min(basicAnnual, 25000 * 12, wageCapMonthly * 12);
+  const employerEps = Math.round(epsWageAnnual * 0.0833);
+  const employerEpfNet = Math.max(0, employerEpf - employerEps);
+  return { employeeEpf, employerEpf, employerEps, employerEpfNet };
 }
 
 /**
- * Full India CTC -> In-Hand Salary breakdown comparing FY 2026-27 New vs Old Tax Regimes.
+ * Full India CTC -> In-Hand Salary breakdown comparing Tax Year 2026-27 New vs Old Tax Regimes.
  */
 export function calculateIndiaInHandSalary(input = {}) {
+  const validationErrors = [];
   const annualCtc = Math.max(0, Number(input.annualCtc) || 0);
-  const bonusAnnual = Math.min(annualCtc, Math.max(0, Number(input.bonusAnnual) || 0));
+  const rawBonus = Math.max(0, Number(input.bonusAnnual) || 0);
+  if (rawBonus > annualCtc && annualCtc > 0) {
+    validationErrors.push(`Annual Bonus (${formatINR(rawBonus)}) cannot exceed Annual CTC (${formatINR(annualCtc)}).`);
+  }
+  const bonusAnnual = Math.min(annualCtc, rawBonus);
   const fixedCtc = Math.max(0, annualCtc - bonusAnnual);
   const basicPercent = Math.min(
     100,
@@ -210,13 +237,17 @@ export function calculateIndiaInHandSalary(input = {}) {
   const basicAnnual = Math.round(fixedCtc * (basicPercent / 100));
 
   const epfMode = input.epfMode || "uncapped12";
-  const employerEpfAnnual = computeEpfAnnual(basicAnnual, epfMode);
-  const employeeEpfAnnual = employerEpfAnnual;
+  const epf = computeEpfBreakdown(basicAnnual, epfMode);
+  const employerEpfAnnual = epf.employerEpf;
+  const employeeEpfAnnual = epf.employeeEpf;
   const includeGratuityInCtc = input.includeGratuityInCtc !== false;
   const gratuityAnnual = includeGratuityInCtc ? Math.round(basicAnnual * 0.0481) : 0;
 
   const employerNpsInput = Math.max(0, Number(input.employerNpsAnnual) || 0);
   const maxEmployerNpsRoom = Math.max(0, annualCtc - employerEpfAnnual - gratuityAnnual);
+  if (employerNpsInput > maxEmployerNpsRoom && annualCtc > 0) {
+    validationErrors.push(`Employer NPS (${formatINR(employerNpsInput)}) exceeds remaining CTC (${formatINR(maxEmployerNpsRoom)}) after Employer EPF and Gratuity.`);
+  }
   const employerNpsAnnual = Math.min(employerNpsInput, maxEmployerNpsRoom);
   const vpfAnnual = Math.max(0, Number(input.vpfMonthly) || 0) * 12;
   const otherDeductionsAnnual = Math.max(0, Number(input.otherDeductionsMonthly) || 0) * 12;
@@ -227,14 +258,26 @@ export function calculateIndiaInHandSalary(input = {}) {
     Math.round(annualCtc - employerEpfAnnual - gratuityAnnual - employerNpsAnnual)
   );
   const fixedGrossAnnual = Math.max(0, grossSalaryAnnual - bonusAnnual);
+  const specialAllowanceAnnual = fixedGrossAnnual - basicAnnual;
+  if (annualCtc > 0 && specialAllowanceAnnual < 0) {
+    validationErrors.push(
+      `Impossible CTC structure: Basic Pay (${formatINR(basicAnnual)}) exceeds Fixed Gross Salary (${formatINR(fixedGrossAnnual)}) by ${formatINR(Math.abs(specialAllowanceAnnual))} because Employer EPF/Gratuity/NPS are deducted from CTC.`
+    );
+  }
   // Base monthly PT on fixed recurring salary rather than annualized one-time bonus.
   const professionalTaxAnnual = calculateProfessionalTax(
     fixedGrossAnnual / 12,
     input.statePt || "karnataka",
     input.gender || "male"
   );
+  if (annualCtc > 0 && employeeEpfAnnual + vpfAnnual + professionalTaxAnnual + otherDeductionsAnnual > grossSalaryAnnual) {
+    validationErrors.push("Total recurring non-tax employee deductions exceed Annual Gross Salary.");
+  }
+
   // Sec 17(2)(vii): aggregate employer PF + NPS above ₹7,50,000 is taxable perquisite in both regimes.
   const sec17RetirementPerquisite = Math.max(0, employerEpfAnnual + employerNpsAnnual - 750000);
+  const residentStatus = input.residentStatus === "nonresident" ? "nonresident" : "resident";
+  const applySec288Rounding = Boolean(input.applySec288Rounding);
 
   // New Regime taxable income (Std Ded ₹75,000; Employer NPS exempt up to 14% Basic).
   const newNpsExemptCap = basicAnnual * 0.14;
@@ -244,6 +287,8 @@ export function calculateIndiaInHandSalary(input = {}) {
     taxableIncome: newTaxableIncome,
     regime: "new",
     ageGroup: input.ageGroup || "below60",
+    residentStatus,
+    applySec288Rounding,
   });
 
   // Old Regime taxable income (Std Ded ₹50,000 + PT + HRA + 80C + 80D + 80CCD(1B) + Sec 24; Emp NPS exempt 10% Basic).
@@ -260,6 +305,8 @@ export function calculateIndiaInHandSalary(input = {}) {
     taxableIncome: oldTaxableIncome,
     regime: "old",
     ageGroup: input.ageGroup || "below60",
+    residentStatus,
+    applySec288Rounding,
   });
 
   function finalizeRegime(taxResult, fixedTaxableIncome) {
@@ -274,6 +321,8 @@ export function calculateIndiaInHandSalary(input = {}) {
         taxableIncome: fixedTaxableIncome,
         regime: taxResult.regime,
         ageGroup: input.ageGroup || "below60",
+        residentStatus,
+        applySec288Rounding,
       }).totalTax;
       const netBonus = Math.max(0, bonusAnnual - Math.max(0, taxResult.totalTax - fixedOnlyTax));
       monthlyFixedTakeHome = Math.max(0, Math.round((annualTakeHome - netBonus) / 12));
@@ -293,21 +342,29 @@ export function calculateIndiaInHandSalary(input = {}) {
   const oldRegime = finalizeRegime(oldTax, oldFixedTaxable);
   const recommendedRegime = newRegime.totalTax <= oldRegime.totalTax ? "new" : "old";
   const taxSavingsAnnual = Math.abs(newRegime.totalTax - oldRegime.totalTax);
+  const ctcReconciliationDelta = Math.round(annualCtc) - (grossSalaryAnnual + employerEpfAnnual + gratuityAnnual + Math.round(employerNpsAnnual));
 
   return {
+    valid: validationErrors.length === 0,
+    validationErrors,
+    residentStatus,
     annualCtc: Math.round(annualCtc),
     fixedCtc: Math.round(fixedCtc),
     bonusAnnual: Math.round(bonusAnnual),
     basicAnnual,
+    specialAllowanceAnnual,
     grossSalaryAnnual,
     fixedGrossAnnual,
     employerEpfAnnual,
+    employerEpsAnnual: epf.employerEps,
+    employerEpfNetAnnual: epf.employerEpfNet,
     employeeEpfAnnual,
     gratuityAnnual,
     employerNpsAnnual: Math.round(employerNpsAnnual),
     vpfAnnual: Math.round(vpfAnnual),
     otherDeductionsAnnual: Math.round(otherDeductionsAnnual),
     professionalTaxAnnual,
+    ctcReconciliationDelta,
     sec17RetirementPerquisite: Math.round(sec17RetirementPerquisite),
     oldDeductionsSummary: {
       standardDeduction: 50000,
@@ -380,6 +437,9 @@ export function calculateGratuity({
   yearsOfService = 5,
   monthsExtra = 0,
   coveredByAct = true,
+  completed240DaysFifthYear = false,
+  fixedTerm = false,
+  priorExemptGratuityUsed = 0,
 } = {}) {
   const wages = Math.max(0, Number(monthlyBasicPlusDa) || 0);
   const wholeYears = Math.max(0, Math.floor(Number(yearsOfService) || 0));
@@ -387,20 +447,34 @@ export function calculateGratuity({
 
   // Under Sec 4(2) of the Payment of Gratuity Act, service exceeding 6 months rounds up to the next full year.
   const effectiveYears = coveredByAct ? wholeYears + (extraMonths > 6 ? 1 : 0) : wholeYears;
-  const eligible = wholeYears >= 5 || (coveredByAct && wholeYears === 4 && extraMonths >= 8);
+  const isConditionalFifthYear = coveredByAct && wholeYears === 4 && extraMonths >= 8 && !fixedTerm;
+  const eligible =
+    wholeYears >= 5 ||
+    (fixedTerm && wholeYears >= 1) ||
+    (isConditionalFifthYear && Boolean(completed240DaysFifthYear));
+  const eligibilityStatus = wholeYears >= 5 || (fixedTerm && wholeYears >= 1)
+    ? "statutorily_eligible"
+    : isConditionalFifthYear
+      ? (completed240DaysFifthYear ? "eligible_sec2a_240_days" : "conditional_5th_year")
+      : "not_yet_vested";
   const multiplier = coveredByAct ? 15 / 26 : 15 / 30;
-  const gratuityAmount = Math.round(wages * multiplier * effectiveYears);
+  const projectedFormulaAmount = Math.round(wages * multiplier * effectiveYears);
+  const gratuityAmount = eligible ? projectedFormulaAmount : 0;
   const statutoryExemptCap = 2000000;
-  const taxExemptAmount = Math.min(gratuityAmount, statutoryExemptCap);
-  const taxableGratuity = Math.max(0, gratuityAmount - taxExemptAmount);
+  const remainingCap = Math.max(0, statutoryExemptCap - Math.max(0, Number(priorExemptGratuityUsed) || 0));
+  const taxExemptAmount = eligible ? Math.min(gratuityAmount, remainingCap) : 0;
+  const taxableGratuity = eligible ? Math.max(0, gratuityAmount - taxExemptAmount) : 0;
 
   return {
     eligible,
+    eligibilityStatus,
     effectiveYears,
     coveredByAct,
+    projectedFormulaAmount,
     gratuityAmount,
     taxExemptAmount,
     taxableGratuity,
     statutoryExemptCap,
+    remainingExemptCap: remainingCap,
   };
 }

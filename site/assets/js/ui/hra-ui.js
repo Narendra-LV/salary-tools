@@ -1,9 +1,17 @@
 import { calculateHraExemption, formatINR } from "../math/india-salary.js";
 import { renderStatBoxes, copyWithFeedback, encodeStateHash, decodeStateHash, trackEvent } from "./common.js";
 
+const HRA_SCHEMA = {
+  basic: { type: "number", min: 0, max: 1e9 },
+  da: { type: "number", min: 0, max: 1e9 },
+  hra: { type: "number", min: 0, max: 1e9 },
+  rent: { type: "number", min: 0, max: 1e8 },
+  city: { type: "enum", values: ["metro", "nonmetro"] },
+};
+
 export function mountHraCalculator(root) {
   if (!root) return;
-  const saved = decodeStateHash() || {};
+  const saved = decodeStateHash(undefined, HRA_SCHEMA) || {};
 
   root.innerHTML = `
     <div class="form-grid">

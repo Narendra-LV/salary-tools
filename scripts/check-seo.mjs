@@ -94,6 +94,9 @@ function checkPage(filePath, origin, sitemapSet) {
     /G-[A-Z0-9]{6,}/i.test(html) ||
     /<script\s+type="module"\s+src="\/assets\/js\/ui\/[^"]+\.js(?:\?[^"]*)?">/i.test(html);
   if (!hasAnalytics) errors.push("Missing GA4 or UI analytics script include");
+  if (!/<meta\s+http-equiv="Content-Security-Policy"/i.test(html)) {
+    errors.push("Missing Content-Security-Policy meta tag");
+  }
 
   const ldRegex = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi;
   let match;

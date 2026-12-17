@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>Calculation Methodology &amp; Tax Formulas - India Salary</title>
   <meta name="description" content="Exact FY 2026-27 (AY 2027-28) Indian income tax slab formulas, Section 87A marginal relief, surcharge caps, EPFO ceilings, gratuity, and state PT rules." />
   <link rel="canonical" href="https://salary.kencha.pro/methodology/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218" />
   <!-- SEO:START -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="India Salary | Kencha&#x27;s Lab" />
@@ -25,17 +27,35 @@
   <!-- SEO:END -->
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">India Salary</a>
-    <nav aria-label="Primary">
-      <a href="/">In-Hand Calculator</a>
-      <a href="/guides/india-fy-2026-27-in-hand-salary-new-vs-old-regime/">FY 2026–27 Slabs</a>
-      <a href="/guides/">Guides</a>
-      <a href="/methodology/" aria-current="page">Methodology</a>
-      <a href="/about/">About</a>
-    </nav>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar-sticky">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img class="brand-avatar" src="/assets/img/kencha-avatar.jpg" alt="Kencha" />
+        <span>India Salary</span>
+      </a>
+      <nav class="hdr-nav" aria-label="Primary">
+        <a href="/">In-Hand Calculator</a><a href="/hra-calculator/">HRA</a><a href="/gratuity-calculator/">Gratuity</a><a href="/guides/">Guides</a><a href="/methodology/" aria-current="page">Methodology</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="chip green privacy-hdr-chip"><span class="chip-dot" aria-hidden="true"></span>100% Local</span>
+        <a class="btn secondary hub-link" style="min-height:36px;padding:0 11px;font-size:0.8rem;" href="https://kencha.pro/">Kencha's Lab ↗</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark/light theme" aria-pressed="false">◐</button>
+        <button class="icon-btn mobile-menu-btn" type="button" data-sidebar-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+      </div>
+    </div>
   </header>
-  <main>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <div class="mobile-drawer-head">
+      <strong>India Salary</strong>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu">✕</button>
+    </div>
+    <div class="mobile-drawer-links">
+      <a class="mobile-drawer-link" href="/"><span>In-Hand Calculator</span><span>→</span></a><a class="mobile-drawer-link" href="/hra-calculator/"><span>HRA</span><span>→</span></a><a class="mobile-drawer-link" href="/gratuity-calculator/"><span>Gratuity</span><span>→</span></a><a class="mobile-drawer-link" href="/guides/"><span>Guides</span><span>→</span></a><a class="mobile-drawer-link" href="/methodology/"><span>Methodology</span><span>→</span></a><a class="mobile-drawer-link" href="https://kencha.pro/"><span>Kencha's Lab (All Tools)</span><span>↗</span></a><a class="mobile-drawer-link" href="/about/"><span>About</span><span>→</span></a>
+    </div>
+  </nav>
+  <main id="main-content" tabindex="-1">
     <section class="card">
       <h1>FY 2026–27 Formulas &amp; Accuracy Standards</h1>
       <p class="subtitle">Verifiable Indian income tax, EPF, Gratuity, and state Professional Tax equations backing India Salary.</p>
@@ -51,5 +71,6 @@
   </main>
   <footer><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/guides/">Guides</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <span>© Kencha's Lab</span><!-- SUITE:START --><div style="margin-top:0.55rem;font-size:0.85em;opacity:0.88;">More from <a href="https://kencha.pro/">Kencha's Lab</a>: <a href="https://salary.kencha.pro/">India Salary &amp; Tax</a> · <a href="https://timecard.kencha.pro/">Timecard &amp; Overtime</a> · <a href="https://freight.kencha.pro/">Freight &amp; CBM</a></div><!-- SUITE:END --></footer>
   <script type="module" src="/assets/js/ui/common.js"></script>
+  <script type="module" src="/assets/js/ui/shell.js"></script>
 </body>
 </html>
