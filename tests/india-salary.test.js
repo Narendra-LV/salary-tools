@@ -142,6 +142,8 @@ test("Karnataka repealed PT slab, Old Regime age slabs, 80D cap, basicPercent=0,
   assert.equal(calculateProfessionalTax(24999, "karnataka"), 0);
   assert.equal(calculateProfessionalTax(25000, "karnataka"), 2500);
   assert.equal(calculateProfessionalTax(10000, "maharashtra"), 2100);
+  assert.equal(calculateProfessionalTax(22000, "maharashtra", "female"), 0);
+  assert.equal(calculateProfessionalTax(26000, "maharashtra", "female"), 2500);
   assert.equal(calculateProfessionalTax(75000 / 6, "tamilnadu"), 1025 * 2);
 
   // Age-specific Old Regime exemption limits

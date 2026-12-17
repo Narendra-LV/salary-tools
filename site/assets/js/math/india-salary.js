@@ -155,7 +155,7 @@ export function calculateIndiaIncomeTax({
 }
 
 /** Calculate annual and monthly Professional Tax from monthly gross salary by state. */
-export function calculateProfessionalTax(monthlyGross, state = "karnataka") {
+export function calculateProfessionalTax(monthlyGross, state = "karnataka", gender = "male") {
   const gross = Math.max(0, Number(monthlyGross) || 0);
   if (state === "none") return 0;
   if (state === "telangana") {
@@ -173,6 +173,8 @@ export function calculateProfessionalTax(monthlyGross, state = "karnataka") {
     return 1250 * 2; // 2,500/yr
   }
   if (state === "maharashtra") {
+    // Maharashtra State Tax on Professions Act: Women earning <= ₹25,000/month are exempt (₹0 PT).
+    if (gender === "female" && gross <= 25000) return 0;
     if (gross <= 7500) return 0;
     if (gross <= 10000) return 175 * 12;
     return 2500; // 200 x 11 + 300 in Feb
@@ -226,7 +228,11 @@ export function calculateIndiaInHandSalary(input = {}) {
   );
   const fixedGrossAnnual = Math.max(0, grossSalaryAnnual - bonusAnnual);
   // Base monthly PT on fixed recurring salary rather than annualized one-time bonus.
-  const professionalTaxAnnual = calculateProfessionalTax(fixedGrossAnnual / 12, input.statePt || "karnataka");
+  const professionalTaxAnnual = calculateProfessionalTax(
+    fixedGrossAnnual / 12,
+    input.statePt || "karnataka",
+    input.gender || "male"
+  );
   // Sec 17(2)(vii): aggregate employer PF + NPS above ₹7,50,000 is taxable perquisite in both regimes.
   const sec17RetirementPerquisite = Math.max(0, employerEpfAnnual + employerNpsAnnual - 750000);
 

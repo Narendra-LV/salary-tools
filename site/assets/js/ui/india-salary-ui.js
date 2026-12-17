@@ -56,6 +56,13 @@ export function mountIndiaSalary(root) {
           <option value="none">No PT (Delhi / UP / etc.)</option>
         </select>
       </div>
+      <div class="field" id="in-gender-wrap" style="display:none;">
+        <label for="in-gender">Employee Gender (MH PT Exemption)</label>
+        <select id="in-gender">
+          <option value="male">Male / Standard</option>
+          <option value="female">Female (MH &lt;=₹25k/mo Exempt)</option>
+        </select>
+      </div>
       <div class="field">
         <label for="in-regime">Primary View Regime</label>
         <select id="in-regime">
@@ -133,11 +140,12 @@ export function mountIndiaSalary(root) {
   `;
 
   const ids = [
-    "#in-ctc", "#in-bonus", "#in-basic", "#in-epf", "#in-pt", "#in-regime",
+    "#in-ctc", "#in-bonus", "#in-basic", "#in-epf", "#in-pt", "#in-gender", "#in-regime",
     "#in-emp-nps", "#in-vpf", "#in-other", "#in-gratuity",
     "#in-age", "#in-hra", "#in-80c", "#in-80d", "#in-80ccd1b", "#in-sec24",
   ];
   const els = Object.fromEntries(ids.map((id) => [id, root.querySelector(id)]));
+  const elGenderWrap = root.querySelector("#in-gender-wrap");
   const elBanner = root.querySelector("#in-banner");
   const elSummary = root.querySelector("#in-summary");
   const elMix = root.querySelector("#in-mix");
@@ -145,7 +153,7 @@ export function mountIndiaSalary(root) {
 
   const mapSaved = {
     ctc: "#in-ctc", bonus: "#in-bonus", basic: "#in-basic", epf: "#in-epf",
-    pt: "#in-pt", regime: "#in-regime", empNps: "#in-emp-nps", vpf: "#in-vpf",
+    pt: "#in-pt", gender: "#in-gender", regime: "#in-regime", empNps: "#in-emp-nps", vpf: "#in-vpf",
     other: "#in-other", age: "#in-age", hra: "#in-hra", s80c: "#in-80c",
     s80d: "#in-80d", nps1b: "#in-80ccd1b", sec24: "#in-sec24",
   };
@@ -158,6 +166,7 @@ export function mountIndiaSalary(root) {
   let latestText = "";
 
   function update() {
+    elGenderWrap.style.display = els["#in-pt"].value === "maharashtra" ? "" : "none";
     const selectedRegime = els["#in-regime"].value;
     const res = calculateIndiaInHandSalary({
       annualCtc: Number(els["#in-ctc"].value) || 0,
@@ -166,6 +175,7 @@ export function mountIndiaSalary(root) {
       epfMode: els["#in-epf"].value,
       includeGratuityInCtc: els["#in-gratuity"].checked,
       statePt: els["#in-pt"].value,
+      gender: els["#in-gender"].value,
       employerNpsAnnual: Number(els["#in-emp-nps"].value) || 0,
       vpfMonthly: Number(els["#in-vpf"].value) || 0,
       otherDeductionsMonthly: Number(els["#in-other"].value) || 0,
@@ -210,12 +220,28 @@ export function mountIndiaSalary(root) {
     const netPct = Math.round((active.annualInHand / ctc) * 100);
     const taxPct = Math.round((active.totalTax / ctc) * 100);
     const retPct = Math.max(0, 100 - netPct - taxPct);
+    const circ = 2 * Math.PI * 42;
+    const netLen = (netPct / 100) * circ;
+    const retLen = (retPct / 100) * circ;
+    const taxLen = (taxPct / 100) * circ;
     elMix.innerHTML = res.annualCtc > 0
-      ? `<div class="mix-bar"><div class="mix-reg" style="width:${netPct}%"></div><div class="mix-ot" style="width:${retPct}%"></div><div class="mix-dt" style="width:${taxPct}%"></div></div>
-         <div class="mix-legend">
-           <span><span class="mix-dot" style="background:#0f766e"></span>Take-Home (${netPct}%)</span>
-           <span><span class="mix-dot" style="background:#d97706"></span>EPF / Gratuity / PT (${retPct}%)</span>
-           <span><span class="mix-dot" style="background:#dc2626"></span>Income Tax + Cess (${taxPct}%)</span>
+      ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem;margin:0.5rem 0 0.75rem;">
+           <svg viewBox="0 0 110 110" width="108" height="108" aria-hidden="true">
+             <circle cx="55" cy="55" r="42" fill="none" stroke="#e2e8f0" stroke-width="16"/>
+             <circle cx="55" cy="55" r="42" fill="none" stroke="#0f766e" stroke-width="16" stroke-dasharray="${netLen.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="0" transform="rotate(-90 55 55)"/>
+             <circle cx="55" cy="55" r="42" fill="none" stroke="#d97706" stroke-width="16" stroke-dasharray="${retLen.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-netLen).toFixed(1)}" transform="rotate(-90 55 55)"/>
+             <circle cx="55" cy="55" r="42" fill="none" stroke="#dc2626" stroke-width="16" stroke-dasharray="${taxLen.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-(netLen + retLen)).toFixed(1)}" transform="rotate(-90 55 55)"/>
+             <text x="55" y="51" text-anchor="middle" font-size="8.5" fill="#64748b">Take-Home</text>
+             <text x="55" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${netPct}%</text>
+           </svg>
+           <div style="flex:1;min-width:220px;">
+             <div class="mix-bar"><div class="mix-reg" style="width:${netPct}%"></div><div class="mix-ot" style="width:${retPct}%"></div><div class="mix-dt" style="width:${taxPct}%"></div></div>
+             <div class="mix-legend">
+               <span><span class="mix-dot" style="background:#0f766e"></span>Take-Home (${netPct}%)</span>
+               <span><span class="mix-dot" style="background:#d97706"></span>EPF / Gratuity / PT (${retPct}%)</span>
+               <span><span class="mix-dot" style="background:#dc2626"></span>Income Tax + Cess (${taxPct}%)</span>
+             </div>
+           </div>
          </div>`
       : "";
 
@@ -280,6 +306,7 @@ export function mountIndiaSalary(root) {
       basic: els["#in-basic"].value,
       epf: els["#in-epf"].value,
       pt: els["#in-pt"].value,
+      gender: els["#in-gender"].value,
       regime: els["#in-regime"].value,
       empNps: els["#in-emp-nps"].value,
       vpf: els["#in-vpf"].value,
