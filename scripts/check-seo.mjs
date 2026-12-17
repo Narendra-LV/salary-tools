@@ -92,7 +92,7 @@ function checkPage(filePath, origin, sitemapSet) {
 
   const hasAnalytics =
     /G-[A-Z0-9]{6,}/i.test(html) ||
-    /<script\s+type="module"\s+src="\/assets\/js\/ui\/[^"]+\.js">/i.test(html);
+    /<script\s+type="module"\s+src="\/assets\/js\/ui\/[^"]+\.js(?:\?[^"]*)?">/i.test(html);
   if (!hasAnalytics) errors.push("Missing GA4 or UI analytics script include");
 
   const ldRegex = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi;

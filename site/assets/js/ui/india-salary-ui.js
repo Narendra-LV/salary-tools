@@ -1,4 +1,4 @@
-import { calculateIndiaInHandSalary, formatINR } from "../math/india-salary.js";
+import { calculateIndiaInHandSalary, formatINR } from "../math/india-salary.js?v=20261217";
 import { renderStatBoxes, copyWithFeedback, encodeStateHash, decodeStateHash, trackEvent } from "./common.js";
 
 const CTC_PRESETS = [
