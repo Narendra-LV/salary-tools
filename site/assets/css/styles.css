@@ -161,16 +161,17 @@ button, input, select { font: inherit; color: inherit; }
 .hdr-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-left: 8px;
+  gap: 2px;
+  margin-left: 4px;
   overflow-x: auto;
+  min-width: 0;
 }
 .hdr-nav a {
   color: var(--muted);
-  font-size: 0.87rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 7px 10px;
-  border-radius: 10px;
+  padding: 6px 8px;
+  border-radius: 9px;
   white-space: nowrap;
 }
 .hdr-nav a:hover, .hdr-nav a[aria-current="page"] {
@@ -189,9 +190,9 @@ button, input, select { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 650;
   white-space: nowrap;
 }
