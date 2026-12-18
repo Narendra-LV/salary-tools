@@ -64,7 +64,7 @@ export function mountIndiaSalary(root) {
             <label for="in-epf">EPF Contribution Rule</label>
             <select id="in-epf">
               <option value="uncapped12">12% of Basic (Uncapped)</option>
-              <option value="cap25k">Statutory ₹3,000/mo (₹25k Ceiling — S.O. 5109(E) eff. 17 Sep 2026)</option>
+              <option value="cap25k">Statutory ₹3,000/mo (₹25k Ceiling, S.O. 5109(E) eff. 17 Sep 2026)</option>
               <option value="cap15k">Legacy ₹1,800/mo (Pre-Sep 2026 ₹15k Ceiling)</option>
               <option value="none">No EPF (₹0)</option>
             </select>
