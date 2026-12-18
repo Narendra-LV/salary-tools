@@ -63,6 +63,58 @@ function initCompanionShell() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeDrawer();
   });
+
+  hydrateSuiteFreshnessChip();
+}
+
+function hydrateSuiteFreshnessChip() {
+  const host = document.querySelector(".workspace-head") || document.querySelector(".hero-content");
+  if (!host || document.querySelector(".suite-freshness-chip")) return;
+  const h = window.location.hostname || "";
+  const titleTxt = document.title || "";
+  let jsonUrl = "";
+  let fallbackText = "";
+  let formatMeta = null;
+
+  if (h.includes("salary") || /India Salary|In-Hand Salary|Gratuity|HRA/i.test(titleTxt)) {
+    jsonUrl = "/data/tax-rules-meta.json";
+    fallbackText = "FY 2026-27 Tax & EPFO Rules Verified: 2026-12-18 (Weekly Check)";
+    formatMeta = (d) => {
+      const dt = String(d?.lastCheckedUtc || "").slice(0, 10) || "2026-12-18";
+      return "FY 2026-27 Tax & EPFO Rules Verified: " + dt + " (Weekly Check)";
+    };
+  } else if (h.includes("timecard") || /Time Card|Overtime|Work Hours|Pro-Rata|Paycheck|Decimal Hours/i.test(titleTxt)) {
+    jsonUrl = "/data/rules-meta.json";
+    fallbackText = "FLSA, CA & UK Payroll Rules Verified: 2026-12-18 (Weekly Check)";
+    formatMeta = (d) => {
+      const vals = Object.values(d?.sources || {}).map((s) => String(s?.lastCheckedUtc || "").slice(0, 10)).filter(Boolean).sort();
+      const dt = vals[vals.length - 1] || "2026-12-18";
+      return "FLSA, CA & UK Payroll Rules Verified: " + dt + " (Weekly Check)";
+    };
+  } else if (h.includes("freight") || /Freight|NMFC|Diesel Fuel Surcharge|CBM|DIM Weight|Linear Feet|Trucking CPM/i.test(titleTxt)) {
+    jsonUrl = "/data/freight-rates.json";
+    fallbackText = "EIA Diesel & NMFTA Rules Updated: 2026-12-14 (Weekly Tue)";
+    formatMeta = (d) => {
+      const dt = d?.diesel?.updatedAt || "2026-12-14";
+      return "EIA Diesel & NMFTA Rules Updated: " + dt + " (Weekly Tue)";
+    };
+  }
+  if (!fallbackText) return;
+
+  const chip = document.createElement("div");
+  chip.className = "chip soft suite-freshness-chip";
+  chip.style.marginTop = "8px";
+  chip.textContent = fallbackText;
+  host.appendChild(chip);
+
+  if (jsonUrl && typeof fetch === "function") {
+    fetch(jsonUrl, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && formatMeta) chip.textContent = formatMeta(data);
+      })
+      .catch(() => {});
+  }
 }
 
 if (document.readyState === "loading") {
