@@ -108,7 +108,8 @@ export function calculateIndiaIncomeTax({
   const income = applySec288Rounding ? incomeRounded10 : rawIncome;
   const isNew = regime !== "old";
   const isResident = residentStatus !== "nonresident";
-  const slabs = isNew ? NEW_REGIME_SLABS : (OLD_REGIME_SLABS[ageGroup] || OLD_REGIME_SLABS.below60);
+  const effectiveAgeGroup = isResident ? ageGroup : "below60";
+  const slabs = isNew ? NEW_REGIME_SLABS : (OLD_REGIME_SLABS[effectiveAgeGroup] || OLD_REGIME_SLABS.below60);
   const surchargeTiers = isNew ? NEW_SURCHARGE_TIERS : OLD_SURCHARGE_TIERS;
 
   const basicTax = computeSlabTax(income, slabs);

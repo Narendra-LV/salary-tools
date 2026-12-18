@@ -57,16 +57,58 @@
   </nav>
   <main id="main-content" tabindex="-1">
     <section class="card">
-      <h1>FY 2026–27 Formulas &amp; Accuracy Standards</h1>
-      <p class="subtitle">Verifiable Indian income tax, EPF, Gratuity, and state Professional Tax equations backing India Salary.</p>
-      <h2>1. CTC to Gross Salary Waterfall</h2>
-      <p><code>Gross Salary = CTC − Employer EPF − Gratuity (4.81% Basic) − Employer NPS</code>. When employer statutory accruals are deducted from advertised CTC, they are excluded from Gross Salary upfront rather than double-counted.</p>
-      <h2>2. New Tax Regime (FY 2026–27 / AY 2027–28)</h2>
-      <p>Taxable income deducts a flat <code>₹75,000</code> standard deduction (plus Employer NPS up to <code>14%</code> of Basic). Progressive bands apply from <code>₹0–4L (0%)</code> up to <code>&gt;₹24L (30%)</code>. Full Section 87A rebate zeroes out tax up to <code>₹12,00,000</code> taxable income; just above <code>₹12L</code>, Section 87A marginal relief caps base tax at <code>Taxable Income − ₹12,00,000</code>.</p>
+      <h1>FY 2026-27 Formulas &amp; Accuracy Standards</h1>
+      <p class="subtitle">Verified Indian income tax (Income-tax Act, 2025 / Tax Year 2026-27), EPF (<code>S.O. 5109(E)</code>), Gratuity, HRA, and state Professional Tax equations backing India Salary.</p>
+
+      <h2>1. CTC to Gross Salary Waterfall &amp; Accounting Invariants</h2>
+      <p><code>Gross Salary = CTC − Employer EPF − Gratuity (4.81% Basic) − Employer NPS</code>. When employer statutory accruals are included in advertised CTC, they are deducted upfront so take-home pay is never overstated. The calculator rejects impossible CTC structures (such as 100% Basic when Employer EPF/Gratuity sit inside CTC) instead of generating negative allowances.</p>
+      <p><strong>Employer Retirement Perquisite Cap (Sec 17(2)(vii)):</strong> Combined Employer EPF + Employer NPS above <code>₹7,50,000</code> in a financial year is added to taxable salary in both regimes.</p>
+
+      <h2>2. New Tax Regime (FY 2026-27 / Tax Year 2026-27, Default)</h2>
+      <p>Salaried employees receive a <code>₹75,000</code> standard deduction (<strong>Section 19</strong> of the Income-tax Act, 2025; previously Sec 16(ia)), plus Employer NPS exemption up to <code>14%</code> of Basic. <strong>Resident individuals</strong> qualify for full tax rebate under <strong>Section 156</strong> (previously Sec 87A) up to <code>₹60,000</code> when net taxable income is <code>&lt;= ₹12,00,000</code> (making gross salaried income up to <code>₹12,75,000</code> zero income tax). Just above <code>₹12,00,000</code> taxable income, Section 156/87A marginal relief caps base tax at <code>Taxable Income − ₹12,00,000</code>. Non-Residents do not qualify for the rebate.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Net Taxable Income Slab</th><th>New Regime Tax Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Up to ₹4,00,000</td><td>Nil (0%)</td></tr>
+            <tr><td>₹4,00,001 to ₹8,00,000</td><td>5%</td></tr>
+            <tr><td>₹8,00,001 to ₹12,00,000</td><td>10%</td></tr>
+            <tr><td>₹12,00,001 to ₹16,00,000</td><td>15%</td></tr>
+            <tr><td>₹16,00,001 to ₹20,00,000</td><td>20%</td></tr>
+            <tr><td>₹20,00,001 to ₹24,00,000</td><td>25%</td></tr>
+            <tr><td>Above ₹24,00,000</td><td>30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>3. Old Tax Regime &amp; Deductions</h2>
-      <p>Applies <code>₹50,000</code> standard deduction, state Professional Tax (<code>Sec 16(iii)</code>), HRA exemption, Section <code>80C</code> (including Employee EPF + VPF up to <code>₹1,50,000</code>), Section <code>80D</code>, Section <code>80CCD(1B)</code> (max <code>₹50,000</code>), Section <code>24(b)</code> (max <code>₹2,00,000</code>), Employer NPS up to <code>10%</code> Basic, and Section 87A rebate up to <code>₹5,00,000</code> taxable income.</p>
-      <h2>4. Surcharge, Marginal Relief &amp; 4% Cess</h2>
-      <p>Surcharge triggers above <code>₹50L</code> (<code>10%</code>), <code>₹1Cr</code> (<code>15%</code>), <code>₹2Cr</code> (<code>25%</code>), and under Old Regime <code>₹5Cr</code> (<code>37%</code>), with exact threshold marginal relief followed by <code>4%</code> Health &amp; Education Cess.</p>
+      <p>Applies a <code>₹50,000</code> standard deduction, state Professional Tax (<code>Sec 16(iii)</code>), HRA exemption (<code>Sec 10(13A) / Rule 2A</code>), Section <code>80C</code> (Employee EPF + VPF up to <code>₹1,50,000</code>), Section <code>80D</code> (up to <code>₹1,00,000</code> combined), Section <code>80CCD(1B)</code> (up to <code>₹50,000</code>), Section <code>24(b)</code> home loan interest (up to <code>₹2,00,000</code>), Employer NPS up to <code>10%</code> of Basic, and Resident rebate up to <code>₹12,500</code> on taxable income <code>&lt;= ₹5,00,000</code>.</p>
+      <p>Basic exemption limits under Old Regime are <code>₹2,50,000</code> (below 60 &amp; all Non-Residents regardless of age), <code>₹3,00,000</code> (Resident Senior 60-79), and <code>₹5,00,000</code> (Resident Super Senior 80+), followed by <code>5%</code> (up to ₹5L), <code>20%</code> (₹5L-10L), and <code>30%</code> (above ₹10L).</p>
+
+      <h2>4. Surcharge, Marginal Relief, Sec 288B &amp; 4% Cess</h2>
+      <p>Surcharge applies above <code>₹50L</code> (<code>10%</code>), <code>₹1Cr</code> (<code>15%</code>), <code>₹2Cr</code> (<code>25%</code>; New Regime capped at <code>25%</code>), and Old Regime above <code>₹5Cr</code> (<code>37%</code>), with exact threshold marginal relief so incremental tax + surcharge never exceeds excess income above a slab threshold. A <code>4%</code> Health &amp; Education Cess applies on income tax plus surcharge, with optional nearest-<code>₹10</code> statutory rounding (Sec 288B).</p>
+
+      <h2>5. EPF &amp; EPS Wage Ceiling (S.O. 5109(E), eff. 17 Sep 2026)</h2>
+      <p>Supports three payroll policies: <code>12%</code> on full Basic (Uncapped), statutory <code>₹3,000/mo</code> cap reflecting the revised <code>₹25,000/mo</code> EPFO wage ceiling notified via <code>S.O. 5109(E)</code> on 17 September 2026 (replacing the 2014 <code>₹15,000/mo</code> limit), and legacy <code>₹1,800/mo</code> cap. Employer EPS contribution is calculated at <code>8.33%</code> capped at the <code>₹25,000/mo</code> ceiling (<code>₹2,083/mo</code> max EPS), with the remainder credited to EPF A/c 1.</p>
+
+      <h2>6. Gratuity &amp; HRA Calculators</h2>
+      <ul>
+        <li><strong>Gratuity (Payment of Gratuity Act, 1972):</strong> <code>(15 / 26) × Last Drawn Monthly Basic + DA × Effective Years</code> for covered establishments (<code>15 / 30</code> for non-covered). Extra months <code>&gt; 6</code> round up to the next completed year. Vesting requires <code>5+</code> completed years (<code>1+</code> year for fixed-term employees, or <code>4 years 8 months</code> with 240 days under Sec 2A). Tax exemption ceiling for private-sector employees is <code>₹20,00,000</code> lifetime aggregate.</li>
+        <li><strong>HRA Exemption (Old Regime only):</strong> Minimum of actual HRA received, <code>50%</code> (Metro) or <code>40%</code> (Non-Metro) of <code>Basic + DA</code>, and annual rent paid minus <code>10%</code> of <code>Basic + DA</code>.</li>
+      </ul>
+
+      <h2>7. State &amp; Municipal Professional Tax (PT)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>State / Municipality</th><th>Monthly / Half-Yearly Slabs</th><th>Annual Cap</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Karnataka</strong></td><td>Up to ₹24,999/mo: Nil; ₹25,000+/mo: ₹200 x 11 + ₹300 (Feb)</td><td>₹2,500/yr</td></tr>
+            <tr><td><strong>Maharashtra</strong></td><td>Women &lt;= ₹25,000/mo: Nil; Men &lt;= ₹7,500: Nil; ₹7,501-10,000: ₹175/mo; above thresholds: ₹200 x 11 + ₹300 (Feb)</td><td>₹2,500/yr</td></tr>
+            <tr><td><strong>Tamil Nadu (Greater Chennai Corp., eff. 2nd half 2024-25+)</strong></td><td>Half-yearly gross &lt;= ₹21k: Nil; ₹21,001-30k: ₹180; ₹30,001-45k: ₹425; ₹45,001-60k: ₹930; ₹60,001-75k: ₹1,025; &gt; ₹75k: ₹1,250 per half-year</td><td>₹2,500/yr</td></tr>
+            <tr><td><strong>Telangana</strong></td><td>Up to ₹15,000/mo: Nil; ₹15,001-20,000: ₹150/mo; &gt; ₹20,000/mo: ₹200/mo</td><td>₹2,400/yr</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
   <footer><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/guides/">Guides</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <span>© Kencha's Lab</span><!-- SUITE:START --><div style="margin-top:0.55rem;font-size:0.85em;opacity:0.88;">More from <a href="https://kencha.pro/">Kencha's Lab</a>: <a href="https://salary.kencha.pro/">India Salary &amp; Tax</a> · <a href="https://timecard.kencha.pro/">Timecard &amp; Overtime</a> · <a href="https://freight.kencha.pro/">Freight &amp; CBM</a></div><!-- SUITE:END --></footer>

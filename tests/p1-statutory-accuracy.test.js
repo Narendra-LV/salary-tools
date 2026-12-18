@@ -58,12 +58,17 @@ test("P1-09: Impossible CTC combinations flag valid:false with zero accounting d
 });
 
 test("P1-10 & P1-11: NRI Section 87A exclusion, Sec 288B ₹10 rounding, Gratuity 4y8m conditional vesting, HRA validation", () => {
-  // Non-residents cannot claim Section 87A rebate even under ₹12L
+  // Non-residents cannot claim Section 87A rebate even under ₹12L, and Old Regime senior age slabs apply only to Residents
   const resTax = calculateIndiaIncomeTax({ taxableIncome: 1000000, regime: "new", residentStatus: "resident" });
   const nriTax = calculateIndiaIncomeTax({ taxableIncome: 1000000, regime: "new", residentStatus: "nonresident" });
   assert.equal(resTax.totalTax, 0);
   assert.equal(nriTax.rebate87A, 0);
   assert.ok(nriTax.totalTax > 40000);
+
+  const resSeniorOld = calculateIndiaIncomeTax({ taxableIncome: 700000, regime: "old", ageGroup: "senior", residentStatus: "resident" });
+  const nriSeniorOld = calculateIndiaIncomeTax({ taxableIncome: 700000, regime: "old", ageGroup: "senior", residentStatus: "nonresident" });
+  assert.equal(resSeniorOld.basicTax, 50000);
+  assert.equal(nriSeniorOld.basicTax, 52500);
 
   // Sec 288B rounds tax payable to nearest multiple of ₹10
   const sec288 = calculateIndiaIncomeTax({ taxableIncome: 1210004, regime: "new", applySec288Rounding: true });
