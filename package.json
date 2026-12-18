@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "check:seo": "node scripts/check-seo.mjs",
+    "check-rules": "node scripts/check-tax-rules.mjs",
     "seo:ping": "node scripts/seo-indexnow.mjs",
     "deploy": "npm test && npm run check:seo && wrangler pages deploy site --project-name=salary-tools --branch=main && git push",
     "radar": "node scripts/community-radar.mjs",

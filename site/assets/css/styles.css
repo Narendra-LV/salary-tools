@@ -168,9 +168,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 .hdr-nav a {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.79rem;
   font-weight: 600;
-  padding: 6px 8px;
+  padding: 6px 6px;
   border-radius: 9px;
   white-space: nowrap;
 }

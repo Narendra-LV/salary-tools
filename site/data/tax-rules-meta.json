@@ -1,0 +1,62 @@
+{
+  "suite": "salary-tools",
+  "lastCheckedUtc": "2026-12-18T14:00:00.000Z",
+  "sources": {
+    "incometax_india": {
+      "label": "Income Tax Department India Portal (Slabs & Act 2025)",
+      "url": "https://www.incometax.gov.in/iec/foportal/",
+      "sha256": "",
+      "lastChangedUtc": "2026-12-18T14:00:00.000Z",
+      "checkFrequency": "Weekly + Budget (Feb)",
+      "appliesTo": ["newRegime", "oldRegime", "rebate87A", "surcharge", "standardDeduction"]
+    },
+    "indiabudget_finance": {
+      "label": "Union Budget & Finance Bill Portal",
+      "url": "https://www.indiabudget.gov.in/",
+      "sha256": "",
+      "lastChangedUtc": "2026-12-18T14:00:00.000Z",
+      "checkFrequency": "Weekly + Feb 1 Budget",
+      "appliesTo": ["taxAmendments", "epfInterest", "ppfRates", "financeBill"]
+    },
+    "epfo_circulars": {
+      "label": "EPFO Official Portal & Wage Ceiling Notifications",
+      "url": "https://www.epfindia.gov.in/",
+      "sha256": "",
+      "lastChangedUtc": "2026-12-18T14:00:00.000Z",
+      "checkFrequency": "Weekly",
+      "appliesTo": ["epfCeiling", "epsDiversion", "epfInterestRate"]
+    },
+    "chennai_pt": {
+      "label": "Greater Chennai Corporation Professional Tax",
+      "url": "https://portal.chennaicorporation.gov.in/gcc/department/revenue/",
+      "sha256": "",
+      "lastChangedUtc": "2026-12-18T14:00:00.000Z",
+      "checkFrequency": "Semi-annually (Apr & Oct)",
+      "appliesTo": ["professionalTaxTN"]
+    },
+    "karnataka_pt": {
+      "label": "Karnataka Commercial Taxes Professional Tax (e-Prerana)",
+      "url": "https://ptax.karnataka.gov.in/",
+      "sha256": "",
+      "lastChangedUtc": "2026-12-18T14:00:00.000Z",
+      "checkFrequency": "Quarterly",
+      "appliesTo": ["professionalTaxKA"]
+    },
+    "maharashtra_pt": {
+      "label": "Maharashtra GST / Profession Tax Department",
+      "url": "https://www.mahagst.gov.in/en",
+      "sha256": "",
+      "lastChangedUtc": "2026-12-18T14:00:00.000Z",
+      "checkFrequency": "Quarterly",
+      "appliesTo": ["professionalTaxMH"]
+    },
+    "telangana_pt": {
+      "label": "Telangana Commercial Taxes Portal",
+      "url": "https://www.tgct.gov.in/",
+      "sha256": "",
+      "lastChangedUtc": "2026-12-18T14:00:00.000Z",
+      "checkFrequency": "Quarterly",
+      "appliesTo": ["professionalTaxTG"]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+name: Weekly India Salary & Tax Rules Monitor
+
+on:
+  schedule:
+    # Weekly Monday 03:00 UTC (08:30 IST) + Budget / FY / Quarter dates
+    - cron: "0 3 * * 1"
+    - cron: "0 4 2 2 *"
+    - cron: "0 4 2 4 *"
+    - cron: "0 4 2 7 *"
+    - cron: "0 4 2 10 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check-statutory-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run statutory monitor & methodology sync check
+        run: |
+          node tests/tax-monitor.test.js
+          node scripts/check-tax-rules.mjs --json > monitor-report.json
+          node scripts/check-tax-rules.mjs --commit --push
+
+      - name: Open issue when official portal text changes
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const r = JSON.parse(fs.readFileSync("monitor-report.json", "utf8"));
+            if (!r.changedSources.length) return;
+            const body = [
+              "## Automated India Salary Statutory Monitor",
+              `Checked UTC: ${r.checkedUtc}`,
+              "",
+              "### Changed Official Sources",
+              ...r.changedSources.map(s => `- **${s.label}** (\`${s.key}\`): content hash changed. Review ${s.url}`),
+              "",
+              "After verifying changes in official notifications, update `site/assets/js/math/india-salary.js`, sync `/methodology/index.html`, and run `npm test && npm run check:seo`.",
+            ].join("\n");
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[Statutory Check] ${r.changedSources.map(s => s.key).join(", ")} updated (${r.checkedUtc.slice(0, 10)})`,
+              body,
+              labels: ["policy-review"],
+            });
