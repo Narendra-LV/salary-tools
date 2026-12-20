@@ -88,3 +88,26 @@ jobs:
               body,
               labels: ["policy-review"],
             });
+
+      - name: Send Discord Statutory Change Alert
+        if: always()
+        env:
+          KENCHA_OPS_URL: ${{ secrets.KENCHA_OPS_URL }}
+          KENCHA_OPS_TOKEN: ${{ secrets.KENCHA_OPS_TOKEN }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            if (!fs.existsSync("monitor-report.json")) process.exit(0);
+            const r = JSON.parse(fs.readFileSync("monitor-report.json", "utf8"));
+            if (!r.changedSources?.length) process.exit(0);
+            fetch(`${process.env.KENCHA_OPS_URL}/api/notify`, {
+              method: "POST",
+              headers: { "content-type": "application/json", authorization: `Bearer ${process.env.KENCHA_OPS_TOKEN}` },
+              body: JSON.stringify({
+                severity: "WARN",
+                title: `[STATUTORY CHANGE] India Salary Portal Updated (${r.checkedUtc.slice(0, 10)})`,
+                description: r.changedSources.map(s => `Changed: ${s.label} (${s.url})`).join("\n"),
+                url: `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`,
+              }),
+            });
+          '
