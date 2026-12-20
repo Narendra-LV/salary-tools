@@ -85,10 +85,12 @@ function hydrateSuiteFreshnessChip() {
     };
   } else if (h.includes("timecard") || /Time Card|Overtime|Work Hours|Pro-Rata|Paycheck|Decimal Hours/i.test(titleTxt)) {
     jsonUrl = "/data/rules-meta.json";
-    fallbackText = "FLSA, CA & UK Payroll Rules Verified: 2026-12-18 (Weekly Check)";
+    fallbackText = "FLSA, CA & UK Payroll Rules Verified: 2026-12-02 (Weekly Check)";
     formatMeta = (d) => {
-      const vals = Object.values(d?.sources || {}).map((s) => String(s?.lastCheckedUtc || "").slice(0, 10)).filter(Boolean).sort();
-      const dt = vals[vals.length - 1] || "2026-12-18";
+      const watchDates = (d?.ruleWatch || []).map((w) => String(w?.lastChecked || "").slice(0, 10)).filter(Boolean);
+      const srcDates = Object.values(d?.sources || {}).map((s) => String(s?.lastCheckedUtc || "").slice(0, 10)).filter(Boolean);
+      const vals = [...watchDates, ...srcDates].sort();
+      const dt = vals[vals.length - 1] || String(d?.lastReviewed || "").slice(0, 10) || "2026-12-02";
       return "FLSA, CA & UK Payroll Rules Verified: " + dt + " (Weekly Check)";
     };
   } else if (h.includes("freight") || /Freight|NMFC|Diesel Fuel Surcharge|CBM|DIM Weight|Linear Feet|Trucking CPM/i.test(titleTxt)) {

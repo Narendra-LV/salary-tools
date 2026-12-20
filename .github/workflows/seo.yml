@@ -36,3 +36,15 @@ jobs:
           else
             echo "Custom domain salary.kencha.pro not active yet; skipping IndexNow."
           fi
+
+      - name: Log full-cycle Salary deploy & SEO check to D1
+        if: always() && github.event_name != 'pull_request'
+        env:
+          KENCHA_OPS_URL: ${{ secrets.KENCHA_OPS_URL }}
+          KENCHA_OPS_TOKEN: ${{ secrets.KENCHA_OPS_TOKEN }}
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            node scripts/report-ops-run.mjs --job-key salary-tools:deploy-sync --repo salary-tools --workflow "Automated SEO Check, Tests & IndexNow" --status SUCCESS --verify-url https://salary.kencha.pro/assets/js/ui/shell.js --expect-match "hydrateSuiteFreshnessChip"
+          else
+            node scripts/report-ops-run.mjs --job-key salary-tools:deploy-sync --repo salary-tools --workflow "Automated SEO Check, Tests & IndexNow" --status FAILED --verify-url https://salary.kencha.pro/assets/js/ui/shell.js --error "Salary SEO or live deploy sync failed in run ${{ github.run_id }}"
+          fi

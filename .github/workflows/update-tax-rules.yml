@@ -37,6 +37,18 @@ jobs:
           node scripts/check-tax-rules.mjs --json > monitor-report.json
           node scripts/check-tax-rules.mjs --commit --push
 
+      - name: Log full-cycle Salary Tax verification to D1
+        if: always()
+        env:
+          KENCHA_OPS_URL: ${{ secrets.KENCHA_OPS_URL }}
+          KENCHA_OPS_TOKEN: ${{ secrets.KENCHA_OPS_TOKEN }}
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            node scripts/report-ops-run.mjs --job-key salary-tools:tax-rules --repo salary-tools --workflow "Weekly India Salary & Tax Rules Monitor" --status SUCCESS --verify-url https://salary.kencha.pro/data/tax-rules-meta.json --expect-date-file site/data/tax-rules-meta.json --expect-json-path lastCheckedUtc
+          else
+            node scripts/report-ops-run.mjs --job-key salary-tools:tax-rules --repo salary-tools --workflow "Weekly India Salary & Tax Rules Monitor" --status FAILED --verify-url https://salary.kencha.pro/data/tax-rules-meta.json --error "Salary tax monitor or live sync check failed in run ${{ github.run_id }}"
+          fi
+
       - name: Open issue when official portal text changes
         uses: actions/github-script@v7
         with:
