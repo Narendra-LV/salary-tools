@@ -32,10 +32,26 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Run statutory monitor & methodology sync check
+        id: taxcheck
         run: |
+          BEFORE_SHA=$(git rev-parse HEAD)
           node tests/tax-monitor.test.js
           node scripts/check-tax-rules.mjs --json > monitor-report.json
           node scripts/check-tax-rules.mjs --commit --push
+          AFTER_SHA=$(git rev-parse HEAD)
+          if [ "$BEFORE_SHA" != "$AFTER_SHA" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy updated tax rules to Cloudflare Pages
+        if: steps.taxcheck.outputs.changed == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=salary-tools --branch=main
 
       - name: Log full-cycle Salary Tax verification to D1
         if: always()
@@ -44,7 +60,7 @@ jobs:
           KENCHA_OPS_TOKEN: ${{ secrets.KENCHA_OPS_TOKEN }}
         run: |
           if [ "${{ job.status }}" = "success" ]; then
-            node scripts/report-ops-run.mjs --job-key salary-tools:tax-rules --repo salary-tools --workflow "Weekly India Salary & Tax Rules Monitor" --status SUCCESS --verify-url https://salary.kencha.pro/data/tax-rules-meta.json --expect-date-file site/data/tax-rules-meta.json --expect-json-path lastCheckedUtc
+            node scripts/report-ops-run.mjs --job-key salary-tools:tax-rules --repo salary-tools --workflow "Weekly India Salary & Tax Rules Monitor" --status SUCCESS --verify-url https://salary.kencha.pro/data/tax-rules-meta.json --expect-date-file site/data/tax-rules-meta.json --expect-json-path lastCheckedUtc --wait-deploy
           else
             node scripts/report-ops-run.mjs --job-key salary-tools:tax-rules --repo salary-tools --workflow "Weekly India Salary & Tax Rules Monitor" --status FAILED --verify-url https://salary.kencha.pro/data/tax-rules-meta.json --error "Salary tax monitor or live sync check failed in run ${{ github.run_id }}"
           fi

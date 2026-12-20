@@ -1,0 +1,53 @@
+name: Auto-Deploy Salary Tools to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salary-tools-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Record start time
+        id: timing
+        run: echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Run unit tests & SEO integrity checks
+        run: |
+          npm test
+          npm run check:seo
+
+      - name: Deploy site to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=salary-tools --branch=main
+
+      - name: Verify live salary.kencha.pro & log to D1
+        if: always()
+        env:
+          KENCHA_OPS_URL: ${{ secrets.KENCHA_OPS_URL }}
+          KENCHA_OPS_TOKEN: ${{ secrets.KENCHA_OPS_TOKEN }}
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            node scripts/report-ops-run.mjs --job-key salary-tools:deploy-sync --repo salary-tools --workflow "Auto-Deploy Salary Tools to Cloudflare Pages" --status SUCCESS --verify-url https://salary.kencha.pro/data/tax-rules-meta.json --expect-date-file site/data/tax-rules-meta.json --expect-json-path lastCheckedUtc --wait-deploy --started-at "${{ steps.timing.outputs.started }}"
+          else
+            node scripts/report-ops-run.mjs --job-key salary-tools:deploy-sync --repo salary-tools --workflow "Auto-Deploy Salary Tools to Cloudflare Pages" --status FAILED --verify-url https://salary.kencha.pro/data/tax-rules-meta.json --started-at "${{ steps.timing.outputs.started }}" --error "Automated Cloudflare Pages deploy failed in run ${{ github.run_id }}"
+          fi
