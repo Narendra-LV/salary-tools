@@ -64,8 +64,8 @@ export function mountIndiaSalary(root) {
             <label for="in-epf">EPF Contribution Rule</label>
             <select id="in-epf">
               <option value="uncapped12">12% of Basic (Uncapped)</option>
-              <option value="cap25k">Statutory ₹3,000/mo (₹25k Ceiling, S.O. 5109(E) eff. 17 Sep 2026)</option>
-              <option value="cap15k">Legacy ₹1,800/mo (Pre-Sep 2026 ₹15k Ceiling)</option>
+              <option value="cap25k">Statutory ₹3,000/mo (₹25k Cap)</option>
+              <option value="cap15k">Legacy ₹1,800/mo (₹15k Cap)</option>
               <option value="none">No EPF (₹0)</option>
             </select>
           </div>
@@ -73,17 +73,17 @@ export function mountIndiaSalary(root) {
             <label for="in-pt">State / Municipal Professional Tax</label>
             <select id="in-pt">
               <option value="karnataka">Karnataka (₹2,500/yr; ₹300 Feb)</option>
-              <option value="maharashtra">Maharashtra (₹2,500/yr; Female &lt;=₹25k ₹0)</option>
+              <option value="maharashtra">Maharashtra (₹2,500/yr)</option>
               <option value="telangana">Telangana (₹2,400/yr)</option>
-              <option value="tamilnadu">Tamil Nadu / GCC Chennai (Half-Yearly up to ₹2,500/yr)</option>
+              <option value="tamilnadu">Tamil Nadu / Chennai PT</option>
               <option value="none">No PT (Delhi / UP / etc.)</option>
             </select>
           </div>
           <div class="field">
             <label for="in-resident">Tax Residency Scope (IT Act 2025)</label>
             <select id="in-resident">
-              <option value="resident" selected>Resident Ordinary Salary (Eligible for 87A)</option>
-              <option value="nonresident">Non-Resident / NRI (No Sec 87A Rebate)</option>
+              <option value="resident" selected>Resident (Eligible for 87A)</option>
+              <option value="nonresident">Non-Resident / NRI (No 87A)</option>
             </select>
           </div>
           <div class="field" id="in-gender-wrap" style="display:none;">

@@ -411,7 +411,7 @@ table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
 th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 th { background: var(--paper-alt); font-weight: 680; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
-.table-wrap input[data-field="label"] { min-width: 5.8rem; padding: 6px 8px; font-size: 0.85rem; }
+.table-wrap input[data-field="label"] { min-width: 8.5rem; padding: 6px 8px; font-size: 0.85rem; }
 .table-wrap input[type="time"] { min-width: 6.4rem; min-height: 36px; padding: 5px 6px; font-size: 0.83rem; }
 .table-wrap input[type="number"] { min-width: 3.4rem; width: 4rem; min-height: 36px; padding: 5px 6px; font-size: 0.84rem; }
 .table-wrap th, .table-wrap td { padding: 7px 6px; }

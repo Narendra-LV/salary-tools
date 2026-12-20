@@ -29,8 +29,8 @@ export function mountGratuityCalculator(root) {
       <div class="field">
         <label for="grat-covered">Employer Coverage Status</label>
         <select id="grat-covered">
-          <option value="yes" selected>Covered under Payment of Gratuity Act (10+ staff: 15/26)</option>
-          <option value="no">Not Covered under Act (&lt;10 staff: 15/30)</option>
+          <option value="yes" selected>Gratuity Act Covered (15/26)</option>
+          <option value="no">Non-Act Covered (&lt;10 staff: 15/30)</option>
         </select>
       </div>
     </div>

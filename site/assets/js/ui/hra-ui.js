@@ -34,8 +34,8 @@ export function mountHraCalculator(root) {
       <div class="field">
         <label for="hra-city">City Tier (Income Tax Rule 2A)</label>
         <select id="hra-city">
-          <option value="metro">Metro (Delhi, Mumbai, Kolkata, Chennai: 50%)</option>
-          <option value="nonmetro" selected>Non-Metro (Bengaluru, Hyderabad, Pune, etc.: 40%)</option>
+          <option value="metro">Metro City (50%)</option>
+          <option value="nonmetro" selected>Non-Metro (40%)</option>
         </select>
       </div>
     </div>
