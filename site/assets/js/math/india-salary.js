@@ -143,10 +143,12 @@ export function calculateIndiaIncomeTax({
     surchargeTiers
   );
   const cess = (taxAfterRebate + surcharge) * 0.04;
+  const rawTotal = taxAfterRebate + surcharge + cess;
   const taxAfterRebateRounded = Math.round(taxAfterRebate);
   const surchargeRounded = Math.round(surcharge);
-  const exactTotalTax = Math.round(taxAfterRebate + surcharge + cess);
-  const taxPayableNearest10 = Math.round(exactTotalTax / 10) * 10;
+  const exactTotalTax = Math.round(rawTotal);
+  // Income-tax Act Sec 288B: ignore paise, then round last rupee digit (<5 down, >=5 up) directly without intermediate ₹1 rounding.
+  const taxPayableNearest10 = Math.round(Math.floor(Math.max(0, rawTotal) + 1e-9) / 10) * 10;
   const totalTax = applySec288Rounding ? taxPayableNearest10 : exactTotalTax;
   // Adjust rounded cess by <= ₹1 when needed so displayed components sum identically to exact totalTax.
   const cessRounded = Math.max(0, exactTotalTax - taxAfterRebateRounded - surchargeRounded);

@@ -44,7 +44,7 @@
   --text: var(--ink);
   --muted: #adb9d3;
   --line: #303b55;
-  --line-control: #64748b;
+  --line-control: #7384a0;
   --border: var(--line-control);
   --border-light: var(--line);
   --accent: #9aaeff;
@@ -391,7 +391,7 @@ button, .btn {
   min-height: 41px; padding: 8px 15px; border-radius: 10px;
   border: 1px solid var(--btn-primary); background: var(--btn-primary); color: #ffffff;
   font-size: 0.88rem; font-weight: 650; cursor: pointer; text-decoration: none;
-  transition: opacity 0.14s ease, background 0.14s ease;
+  transition: opacity 0.14s ease, border-color 0.14s ease;
 }
 button:hover, .btn:hover { opacity: 0.92; text-decoration: none; }
 button.secondary, .btn.secondary { background: var(--paper); color: var(--ink); border-color: var(--line-control); }
@@ -537,7 +537,11 @@ footer {
 footer div { opacity: 1 !important; color: var(--muted); }
 footer a { color: var(--muted); opacity: 1 !important; }
 footer a:hover { color: var(--accent); }
-p a, .subtitle a, .breadcrumb a, footer a { text-decoration: underline; text-underline-offset: 2px; }
+p a, .subtitle a, .breadcrumb a, footer a,
+main li a:not(.btn):not(.tile-card):not(.mobile-drawer-link),
+main td a:not(.btn), main .callout a:not(.btn), main .alert-banner a:not(.btn), main .faq-item a:not(.btn) {
+  text-decoration: underline; text-underline-offset: 2px;
+}
 
 .ad-slot:empty { display: none; min-height: 0; margin: 0; }
 @media (prefers-reduced-motion: reduce) {

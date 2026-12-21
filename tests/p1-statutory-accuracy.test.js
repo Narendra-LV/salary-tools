@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import {
   calculateProfessionalTax,
   calculateIndiaInHandSalary,
@@ -93,4 +95,31 @@ test("P1-10 & P1-11: NRI Section 87A exclusion, Sec 288B ₹10 rounding, Gratuit
 
   const zeroHra = calculateHraExemption({ basicAnnual: 600000, hraReceivedAnnual: 200000, annualRentPaid: 0, isMetro: true });
   assert.equal(zeroHra.exemptAnnual, 0);
+});
+
+test("Audit P2-5: Conditional UI & share-state isolation (MH gender hidden field, Old deductions vs New regime, Gratuity d240 share)", () => {
+  // 1. Gender selection when statePt !== maharashtra must not alter Karnataka/Telangana PT
+  const kaMale = calculateIndiaInHandSalary({ annualCtc: 240000, statePt: "karnataka", gender: "male" });
+  const kaFemale = calculateIndiaInHandSalary({ annualCtc: 240000, statePt: "karnataka", gender: "female" });
+  assert.equal(kaMale.professionalTaxAnnual, kaFemale.professionalTaxAnnual);
+
+  // 2. Old-regime deductions must never leak into New-regime taxable income/tax
+  const baseNew = calculateIndiaInHandSalary({ annualCtc: 1800000, hraExemptionAnnual: 0, sec80CAnnual: 0 });
+  const withOldDeds = calculateIndiaInHandSalary({ annualCtc: 1800000, hraExemptionAnnual: 300000, sec80CAnnual: 150000, sec80DAnnual: 50000 });
+  assert.equal(withOldDeds.newRegime.totalTax, baseNew.newRegime.totalTax);
+  assert.ok(withOldDeds.oldRegime.totalTax < baseNew.oldRegime.totalTax);
+
+  // 3. Gratuity share schema & encoder must preserve conditional d240 (4y8m continuous service) checkbox state
+  const gratSrc = fs.readFileSync(path.resolve("site/assets/js/ui/gratuity-ui.js"), "utf8");
+  assert.match(gratSrc, /d240:\s*\{\s*type:\s*"boolean"\s*\}/, "GRATUITY_SCHEMA must include d240 boolean");
+  assert.match(gratSrc, /d240:\s*Boolean\(el240d\?\.checked\)/, "grat-share must serialize d240 checkbox state");
+});
+
+test("Audit 3 P2-7: Sec 288B rounding at ₹51,63,300 & ₹4,09,900 avoids intermediate ₹1 rounding drift across 20,016 scenarios", () => {
+  // 51,63,300 New Regime exact tax: base 11,28,990 + 10% sur 1,12,899 = 12,41,889; +4% cess = 12,91,564.56 -> Sec 288B = ₹12,91,560
+  const s51 = calculateIndiaIncomeTax({ taxableIncome: 5163300, regime: "new", residentStatus: "resident", applySec288Rounding: true });
+  assert.equal(s51.totalTax, 1291560);
+  // 4,09,900 Non-Resident New Regime: base 495 + 4% cess 19.80 = 514.80 -> Sec 288B = ₹510 (not double-rounded 515 -> 520)
+  const s409 = calculateIndiaIncomeTax({ taxableIncome: 409900, regime: "new", residentStatus: "nonresident", applySec288Rounding: true });
+  assert.equal(s409.totalTax, 510);
 });

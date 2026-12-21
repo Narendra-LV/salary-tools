@@ -65,6 +65,21 @@ function initCompanionShell() {
   });
 
   hydrateSuiteFreshnessChip();
+  wireScrollableAccessibility();
+}
+
+function wireScrollableAccessibility() {
+  const apply = () => {
+    document.querySelectorAll(".table-wrap, pre").forEach((el) => {
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    });
+  };
+  apply();
+  const mainEl = document.querySelector("main");
+  if (mainEl && typeof MutationObserver !== "undefined") {
+    const obs = new MutationObserver(apply);
+    obs.observe(mainEl, { childList: true, subtree: true });
+  }
 }
 
 function hydrateSuiteFreshnessChip() {

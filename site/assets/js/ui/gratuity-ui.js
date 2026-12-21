@@ -6,6 +6,7 @@ const GRATUITY_SCHEMA = {
   years: { type: "number", min: 0, max: 60 },
   months: { type: "number", min: 0, max: 11 },
   covered: { type: "enum", values: ["yes", "no"] },
+  d240: { type: "boolean" },
 };
 
 export function mountGratuityCalculator(root) {
@@ -66,6 +67,7 @@ export function mountGratuityCalculator(root) {
   if (saved.years !== undefined) elYears.value = saved.years;
   if (saved.months !== undefined) elMonths.value = saved.months;
   if (saved.covered !== undefined) elCovered.value = saved.covered;
+  if (saved.d240 !== undefined && el240d) el240d.checked = Boolean(saved.d240);
 
   let latestText = "";
 
@@ -115,6 +117,7 @@ export function mountGratuityCalculator(root) {
       years: elYears.value,
       months: elMonths.value,
       covered: elCovered.value,
+      d240: Boolean(el240d?.checked),
     });
     const url = `${window.location.origin}${window.location.pathname}${hash}`;
     window.history.replaceState(null, "", hash);
