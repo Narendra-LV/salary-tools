@@ -81,6 +81,15 @@ jobs:
               "",
               "After verifying changes in official notifications, update `site/assets/js/math/india-salary.js`, sync `/methodology/index.html`, and run `npm test && npm run check:seo`.",
             ].join("\n");
+            try {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: "policy-review",
+                color: "ededed",
+                description: "Automated statutory or rate portal change alert",
+              });
+            } catch {}
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,

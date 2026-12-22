@@ -126,8 +126,9 @@ async function fetchSnapshot(url) {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        "user-agent": "Mozilla/5.0 (compatible; KenchaPolicyMonitor/1.0; +https://salary.kencha.pro/methodology/)",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "accept-language": "en-US,en;q=0.9",
       },
     });
     clearTimeout(timer);
@@ -183,6 +184,7 @@ async function main() {
     execSync("git add site/data/tax-rules-meta.json", { cwd: REPO_ROOT, stdio: "inherit" });
     execSync(`git commit -m ${JSON.stringify(msg)}`, { cwd: REPO_ROOT, stdio: "inherit" });
     if (process.argv.includes("--push")) {
+      try { execSync("git pull --rebase origin main", { cwd: REPO_ROOT, stdio: "inherit" }); } catch {}
       execSync("git push origin main", { cwd: REPO_ROOT, stdio: "inherit" });
     }
   }

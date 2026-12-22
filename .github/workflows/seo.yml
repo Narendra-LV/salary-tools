@@ -32,7 +32,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           if curl -fsS https://salary.kencha.pro/sitemap.xml > /dev/null 2>&1; then
-            npm run seo:ping
+            npm run seo:ping || echo "[WARN] IndexNow ping temporarily unavailable; continuing"
           else
             echo "Custom domain salary.kencha.pro not active yet; skipping IndexNow."
           fi
