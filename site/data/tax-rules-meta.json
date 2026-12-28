@@ -1,6 +1,6 @@
 {
   "suite": "salary-tools",
-  "lastCheckedUtc": "2026-12-22T08:22:21.878Z",
+  "lastCheckedUtc": "2026-12-28T11:05:00.717Z",
   "sources": {
     "incometax_india": {
       "label": "Income Tax Department India Portal (Slabs & Act 2025)",
@@ -19,8 +19,8 @@
     "indiabudget_finance": {
       "label": "Union Budget & Finance Bill Portal",
       "url": "https://www.indiabudget.gov.in/",
-      "sha256": "1e1b6d040d2c2abbd452892b1592bfa8438ff750be9221da01301015e3e78b8c",
-      "lastChangedUtc": "2026-12-22T08:22:21.878Z",
+      "sha256": "95c6c75f2ff7c76c686a7b548bae605dea4ed432b9df0ade3f9f8c855d87ebfc",
+      "lastChangedUtc": "2026-12-28T11:05:00.717Z",
       "checkFrequency": "Weekly + Feb 1 Budget",
       "appliesTo": [
         "taxAmendments",
