@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#4338ca"/>
-  <path d="M18 16h28M18 26h28M18 16c10 0 16 4.5 16 11.5S28 39 18 39l19 13" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Kencha.pro"><title>Kencha.pro</title><rect width="64" height="64" rx="14" fill="#F8FAFC"/><g transform="translate(6.4 8.186) scale(0.119)"><path fill="#0A1E3D" fill-rule="evenodd" d="M24 0H140Q164 0 164 24V118L266 12Q278 0 295 0H414Q437 0 426 18L296 178 426 378Q440 400 414 400H24Q0 400 0 376V24Q0 0 24 0Z M59 400C64 358 72 316 78 274L155 153C182 151 195 154 208 162C220 170 220 181 232 187C246 194 264 191 276 193Q286 193 285 205C285 229 270 249 245 260C221 270 193 276 184 302C173 329 195 363 221 400Z"/><path fill="#F59E0B" d="M155 153C116 154 66 182 40 239Q34 251 44 258L97 283Q123 295 134 267C144 240 150 201 155 153Z"/></g></svg>
