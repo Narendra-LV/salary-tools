@@ -552,3 +552,39 @@ main td a:not(.btn), main .callout a:not(.btn), main .alert-banner a:not(.btn), 
   body { background: #ffffff !important; color: #131c35 !important; }
   .card, main > section.card { border: none !important; box-shadow: none !important; padding: 0 !important; background: #ffffff !important; }
 }
+
+html.kencha-embed .topbar-sticky,
+html.kencha-embed .mobile-drawer,
+html.kencha-embed .drawer-backdrop,
+html.kencha-embed .breadcrumbs,
+html.kencha-embed .workspace-head,
+html.kencha-embed main > section:not(.workspace-stage):not(.embed-credit),
+html.kencha-embed main > .section-head,
+html.kencha-embed footer { display: none !important; }
+html.kencha-embed main { padding: 12px 14px 16px; max-width: 100%; }
+.embed-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-alt);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.embed-credit a { color: var(--accent); font-weight: 650; }
+.embed-widget-card summary { cursor: pointer; font-weight: 650; list-style-position: inside; }
+.embed-code-box {
+  width: 100%;
+  margin: 10px 0 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+}

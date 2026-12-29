@@ -66,6 +66,7 @@ function initCompanionShell() {
 
   hydrateSuiteFreshnessChip();
   wireScrollableAccessibility();
+  initEmbedWidget();
 }
 
 function wireScrollableAccessibility() {
@@ -132,6 +133,71 @@ function hydrateSuiteFreshnessChip() {
       })
       .catch(() => {});
   }
+}
+
+
+function initEmbedWidget() {
+  const mainEl = document.querySelector("main");
+  const stage = document.querySelector(".workspace-stage");
+  if (!mainEl || !stage) return;
+
+  const cleanUrl = (document.querySelector('link[rel="canonical"]')?.getAttribute("href") || (window.location.origin + window.location.pathname)).split("?")[0];
+  const toolTitle = (document.querySelector("h1")?.textContent || document.title || "Kencha's Lab Calculator").trim();
+
+  if (document.documentElement.classList.contains("kencha-embed")) {
+    if (document.querySelector(".embed-credit")) return;
+    const credit = document.createElement("section");
+    credit.className = "embed-credit";
+    const span = document.createElement("span");
+    span.textContent = "Runs locally in browser · Free tool";
+    const link = document.createElement("a");
+    link.href = cleanUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Open full view on Kencha's Lab ↗";
+    credit.append(span, link);
+    mainEl.appendChild(credit);
+    return;
+  }
+
+  if (document.querySelector(".embed-widget-card")) return;
+  const embedSrc = cleanUrl + "?embed=1";
+  const safeTitle = toolTitle.replace(/"/g, "&quot;");
+  const snippet = '<iframe src="' + embedSrc + '" title="' + safeTitle + '" loading="lazy" style="width:100%;min-height:640px;border:1px solid #d7dfec;border-radius:12px;"></iframe>\n<p style="font-size:12px;">Calculator by <a href="' + cleanUrl + '" target="_blank" rel="noopener">Kencha\'s Lab</a></p>';
+
+  const card = document.createElement("section");
+  card.className = "card embed-widget-card no-print";
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Embed this free calculator on your website or blog";
+  const desc = document.createElement("p");
+  desc.className = "muted-sm";
+  desc.style.margin = "8px 0 0";
+  desc.textContent = "Paste this HTML iframe snippet into WordPress, Notion, Ghost, or any webpage. No ads or tracking required.";
+  const box = document.createElement("textarea");
+  box.className = "embed-code-box";
+  box.rows = 3;
+  box.readOnly = true;
+  box.setAttribute("aria-label", "HTML embed code");
+  box.value = snippet;
+  const btn = document.createElement("button");
+  btn.className = "btn secondary sm";
+  btn.type = "button";
+  btn.textContent = "Copy Embed Code";
+  btn.addEventListener("click", async () => {
+    box.select();
+    try {
+      await navigator.clipboard.writeText(snippet);
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy Embed Code"; }, 1600);
+    } catch {
+      document.execCommand("copy");
+      btn.textContent = "Copied!";
+    }
+  });
+  details.append(summary, desc, box, btn);
+  card.appendChild(details);
+  mainEl.appendChild(card);
 }
 
 if (document.readyState === "loading") {
