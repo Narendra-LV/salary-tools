@@ -131,10 +131,9 @@ button, input, select { font: inherit; color: inherit; }
 .brand-avatar {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center center;
-  border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-radius: 9px;
+  object-fit: contain;
+  border: 1px solid var(--line);
   flex-shrink: 0;
 }
 .brand-avatar-hero {

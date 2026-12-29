@@ -123,7 +123,7 @@ for (let i = 0; i < PACKAGES.length; i += 1) {
   <meta name="twitter:title" content="${title} | India Salary" />
   <meta name="twitter:description" content="${desc.replace(/"/g, "&quot;")}" />
   <meta name="twitter:image" content="https://salary.kencha.pro/og-card.png" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <script src="/assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="/assets/css/styles.css?v=20261218" />
   <script type="application/ld+json">
